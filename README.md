@@ -2,7 +2,7 @@
 
 Interactive portfolio for the **Cryptography and Network Security** laboratory (25ECSC304), Academic Year 2026–27.
 
-**Live site:** [Open the Google Sites portfolio](PASTE_YOUR_GOOGLE_SITES_LINK_HERE)
+**Live site:** [Open the Google Sites portfolio](https://sites.google.com/kletech.ac.in/02fe24bci053-cns-portfolio/home)
 
 | | |
 |---|---|
