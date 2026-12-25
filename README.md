@@ -1,6 +1,6 @@
 # CNS Lab Portfolio
 
-Interactive portfolio for the **Cryptography and Network Security** laboratory (25ECSC304), Academic Year 2026–27.
+Interactive portfolio for the **Cryptography and Network Security** laboratory (26ECAC305), Academic Year 2026–27.
 
 **Live site:** [Open the Google Sites portfolio](https://sites.google.com/kletech.ac.in/02fe24bci053-cns-portfolio/home)
 
