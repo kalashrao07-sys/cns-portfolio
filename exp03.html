@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance and Security Analysis of Cryptographic Hash Functions</title><style>:root{--navy:#17365d;--blue:#2e74b5;--bg:#f6f8fb;--line:#d8e1ec}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1f2933}
+header{background:var(--navy);color:#fff;padding:22px 20px}header h1{margin:4px 0 0;font-size:1.45rem;line-height:1.3}.eyebrow{font-size:.8rem;letter-spacing:.06em;opacity:.8}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.tab.on,button.run,button.pick.on{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.6;cursor:wait}
+main{max-width:920px;margin:auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;font-size:1.25rem;margin-top:28px}h3{color:var(--blue);font-size:1.05rem}
+.box{position:relative;border-radius:10px;margin:12px 0;border:1px solid var(--line);background:#fff;border-left:4px solid var(--blue)}.box.out{background:#eef7ee;border-left-color:#4e9a57}
+pre{margin:0;padding:12px 14px;overflow:auto;max-height:420px;font:13px/1.45 Consolas,Menlo,monospace}.copy{position:absolute;right:8px;top:8px;font-size:.75rem;padding:2px 9px}
+figure{margin:18px 0;text-align:center}figure img{max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}figcaption{font-size:.85rem;color:#5f6b76}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.lab{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:16px;margin:0 0 24px}.lab h3{margin-top:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:8px 0 2px}input,textarea,select{width:100%;font:14px Consolas,Menlo,monospace;padding:8px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.screen{background:#0f172a;color:#d1fae5;border-radius:10px;min-height:48px;white-space:pre-wrap;word-break:break-word}
+.note{font-size:.85rem;color:#5f6b76}.hero{text-align:center}.logo{max-width:340px;width:90%}.bar{height:14px;background:var(--blue);border-radius:4px;min-width:2px}
+#zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto;padding:20px;cursor:zoom-out}#zoom img{display:block;margin:auto;min-width:min(100%,900px);max-width:1400px}
+</style></head><body>
+<header><div class="eyebrow">CNS Lab · Experiment 3</div><h1>Performance and Security Analysis of Cryptographic Hash Functions</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Algorithm</button><button class="tab" data-t="t2">Program</button><button class="tab" data-t="t3">Output &amp; Evidence</button><button class="tab" data-t="t4">Analysis &amp; Result</button></nav><main><section id="t0"><h2>1. Problem Statement</h2><p>To study and implement SHA-512 and HMAC-SHA-512 using the OpenSSL cryptographic library, and to examine their use in message integrity and message authentication.</p><h2>2. Objectives</h2><ul><li>To understand the purpose and properties of cryptographic hash functions.</li><li>To generate a 512-bit message digest using SHA-512.</li><li>To observe how a change in message content produces a different digest.</li><li>To generate and verify a keyed message authentication code using HMAC-SHA-512.</li><li>To distinguish message integrity checking using a hash from message authentication using a secret key.</li></ul><h2>3. Software and Hardware Requirements</h2><ul><li>Hardware: Computer system with a supported operating system.</li><li>Software: C compiler (GCC or an equivalent compiler), OpenSSL development library and command-line tools.</li><li>Language: C.</li></ul><h2>4. Theory</h2><h3>4.1 Cryptographic Hash Function</h3><p>A cryptographic hash function takes an input message of arbitrary length and produces a fixed-length output called a hash value or message digest. A secure hash function is expected to provide pre-image resistance, second pre-image resistance and collision resistance. A small change in the input should produce a significantly different digest; this property is commonly called the avalanche effect.</p><h3>4.2 SHA-512</h3><p>SHA-512 is a member of the SHA-2 family. It processes message data in 1024-bit blocks and produces a 512-bit (64-byte) digest, normally represented as 128 hexadecimal characters. SHA-512 performs message padding, message-schedule expansion and 80 compression rounds using 64-bit operations. The final digest is formed from the updated eight 64-bit state words.</p><p>SHA-512 is an unkeyed hash function. It can be used to detect accidental or unauthorised changes when the expected digest is obtained through a trusted channel. By itself, it does not prove who generated the message, because anyone can calculate a hash for any message.</p><h3>4.3 HMAC-SHA-512</h3><p>HMAC (Hash-based Message Authentication Code) combines a cryptographic hash function with a secret key. HMAC-SHA-512 uses SHA-512 as its underlying hash function. The sender and receiver share a secret key and use it to compute or verify the authentication code.</p><p>The receiver recomputes the HMAC using the received message and the shared secret key, then compares the result with the received authentication code. If the values match, the message passes the HMAC verification check. A party without the secret key should not be able to generate a valid HMAC, assuming the key is protected and the algorithm is used correctly.</p><h3>4.4 SHA-512 and HMAC-SHA-512 Comparison</h3><div class="tw"><table><tr><th>Feature</th><th>SHA-512</th><th>HMAC-SHA-512</th></tr><tr><td>Key requirement</td><td>No secret key</td><td>Requires a shared secret key</td></tr><tr><td>Output</td><td>512-bit digest</td><td>512-bit authentication code</td></tr><tr><td>Main purpose</td><td>Hashing and integrity checking</td><td>Message integrity and authentication</td></tr><tr><td>Sender authentication</td><td>Not provided by the hash alone</td><td>Provided to parties that share the secret key</td></tr></table></div></section><section id="t1"><h2>5. Algorithm / Procedure</h2><h3>5.1 SHA-512 Generation and Integrity Check</h3><ol><li>Start the program and select the SHA-512 option.</li><li>Read the original message from the user.</li><li>Compute its SHA-512 digest using the OpenSSL EVP interface.</li><li>Display the digest in hexadecimal form.</li><li>Read the message to be checked and compute its digest.</li><li>Compare the two digests. Report a match if they are equal; otherwise report a mismatch.</li><li>Stop the operation.</li></ol><h3>5.2 HMAC-SHA-512 Generation and Verification</h3><ol><li>Select the HMAC-SHA-512 option.</li><li>Read the message and shared secret key.</li><li>Compute the HMAC-SHA-512 value using OpenSSL.</li><li>Display the authentication code in hexadecimal form.</li><li>Read the received message and recompute its HMAC using the same key.</li><li>Compare the computed values using a constant-time comparison function.</li><li>Report successful verification if the values match; otherwise report failure.</li></ol></section><section id="t2"><div class="lab"><h3>Try SHA-512 and HMAC-SHA-512</h3><p class="note">Computed live with the browser’s Web Crypto library (the C program uses OpenSSL).</p><label>Message</label><input id="m" value="Hello World"><label>Received message</label><input id="r" value="Hello World"><label>Secret key</label><input id="k" value="secret123"><div class="row"><button class="run" id="h">▶ Compute and verify</button></div><pre class="screen" id="o1">Press Run to see the output.</pre></div><h2>6. Program Code</h2><p>The following program uses OpenSSL APIs rather than implementing the SHA-512 compression function manually. It provides SHA-512 generation with a message-integrity comparison and HMAC-SHA-512 generation with verification.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;openssl/evp.h&gt;
+#include &lt;openssl/hmac.h&gt;
+#include &lt;openssl/crypto.h&gt;
+ 
+#define MAX_INPUT 4096
+#define SHA512_DIGEST_SIZE 64
+#define HMAC_SIZE  EVP_MAX_MD_SIZE
+ 
+void read_line(const char *prompt, char *buffer, size_t size) {
+    printf(&quot;%s&quot;, prompt);
+    if (fgets(buffer, (int)size, stdin) == NULL) {
+        buffer[0] = &#x27;\0&#x27;;
+        return;
+    }
+    buffer[strcspn(buffer, &quot;\n&quot;)] = &#x27;\0&#x27;;
+}
+ 
+void print_hex(const unsigned char *data, unsigned int length) {
+    for (unsigned int i = 0; i &lt; length; i++)
+        printf(&quot;%02x&quot;, data[i]);
+    printf(&quot;\n&quot;);
+}
+ 
+int generate_sha512(const char *message, unsigned char digest[SHA512_DIGEST_SIZE]) {
+    unsigned int digest_len = 0;
+    if (EVP_Digest(message, strlen(message), digest, &amp;digest_len,
+                   EVP_sha512(), NULL) != 1)
+        return 0;
+    return digest_len == SHA512_DIGEST_SIZE;
+}
+ 
+int generate_hmac(const char *message, const char *key,
+                  unsigned char *mac, unsigned int *mac_len) {
+    unsigned char *result = HMAC(EVP_sha512(),
+                                 key, (int)strlen(key),
+                                 (const unsigned char *)message,
+                                 strlen(message), mac, mac_len);
+    return result != NULL;
+}
+ 
+void sha512_menu(void) {
+    char message[MAX_INPUT], modified[MAX_INPUT];
+    unsigned char original_hash[SHA512_DIGEST_SIZE];
+    unsigned char modified_hash[SHA512_DIGEST_SIZE];
+ 
+    read_line(&quot;Enter message: &quot;, message, sizeof(message));
+ 
+    if (!generate_sha512(message, original_hash)) {
+        printf(&quot;Error: SHA-512 computation failed.\n&quot;);
+        return;
+    }
+ 
+    printf(&quot;\nSHA-512 digest (512 bits / 128 hexadecimal characters):\n&quot;);
+    print_hex(original_hash, SHA512_DIGEST_SIZE);
+ 
+    read_line(&quot;\nEnter a message to check integrity (or re-enter the same message): &quot;,
+              modified, sizeof(modified));
+ 
+    if (!generate_sha512(modified, modified_hash)) {
+        printf(&quot;Error: SHA-512 computation failed.\n&quot;);
+        return;
+    }
+ 
+    if (CRYPTO_memcmp(original_hash, modified_hash, SHA512_DIGEST_SIZE) == 0)
+        printf(&quot;Integrity check: MATCH — messages have the same SHA-512 digest.\n&quot;);
+    else
+        printf(&quot;Integrity check: MISMATCH — message content has changed.\n&quot;);
+}
+ 
+void hmac_menu(void) {
+    char message[MAX_INPUT], key[MAX_INPUT], received[MAX_INPUT];
+    unsigned char mac[HMAC_SIZE], received_mac[HMAC_SIZE];
+    unsigned int mac_len = 0, received_mac_len = 0;
+ 
+    read_line(&quot;Enter message: &quot;, message, sizeof(message));
+    read_line(&quot;Enter secret key: &quot;, key, sizeof(key));
+ 
+    if (!generate_hmac(message, key, mac, &amp;mac_len)) {
+        printf(&quot;Error: HMAC generation failed.\n&quot;);
+        return;
+    }
+ 
+    printf(&quot;\nHMAC-SHA-512:\n&quot;);
+    print_hex(mac, mac_len);
+ 
+    read_line(&quot;\nEnter received message for verification: &quot;,
+              received, sizeof(received));
+ 
+    if (!generate_hmac(received, key, received_mac, &amp;received_mac_len)) {
+        printf(&quot;Error: HMAC verification computation failed.\n&quot;);
+        return;
+    }
+ 
+    if (mac_len == received_mac_len &amp;&amp;
+        CRYPTO_memcmp(mac, received_mac, mac_len) == 0)
+        printf(&quot;HMAC verification: SUCCESS — message authentication passed.\n&quot;);
+    else
+        printf(&quot;HMAC verification: FAILED — message or key does not match.\n&quot;);
+}
+ 
+int main(void) {
+    char choice_text[32];
+    int choice;
+ 
+    while (1) {
+        printf(&quot;\n============================================\n&quot;);
+        printf(&quot;       CRYPTOGRAPHIC HASH FUNCTIONS\n&quot;);
+        printf(&quot;============================================\n&quot;);
+        printf(&quot;1. Generate SHA-512 and check message integrity\n&quot;);
+        printf(&quot;2. Generate and verify HMAC-SHA-512\n&quot;);
+        printf(&quot;3. Exit\n&quot;);
+        read_line(&quot;Enter your choice: &quot;, choice_text, sizeof(choice_text));
+ 
+        choice = atoi(choice_text);
+        switch (choice) {
+            case 1:
+                sha512_menu();
+                break;
+            case 2:
+                hmac_menu();
+                break;
+            case 3:
+                printf(&quot;Exiting program.\n&quot;);
+                return 0;
+            default:
+                printf(&quot;Invalid choice. Please select 1, 2, or 3.\n&quot;);
+        }
+    }
+}</pre></div><h3>Output / Results</h3><h3>Test Case 3.1 – SHA-512 with unchanged message</h3><p>Input: Original message = Hello World; message for integrity check = Hello World.</p><div class="box out"><pre>Enter your choice: 1
+Enter message: Hello World
+SHA-512 digest (512 bits / 128 hexadecimal characters):
+2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8f51671064615d645ae27acb15bfb1447f459b
+Enter a message to check integrity (or re-enter the same message): Hello World
+Integrity check: MATCH — messages have the same SHA-512 digest.</pre></div><h3>Test Case 3.2 – SHA-512 with modified message</h3><p>Input: Original message = Hello World; message for integrity check = Hello world.</p><div class="box out"><pre>Enter your choice: 1
+Enter message: Hello World
+SHA-512 digest (512 bits / 128 hexadecimal characters):
+2c74fd17edafd80e8447b0d46741ee243b7eb74dd2149a0ab1b9246fb30382f27e853d8585719e0e67cbda0daa8f51671064615d645ae27acb15bfb1447f459b
+Enter a message to check integrity (or re-enter the same message): Hello world
+Integrity check: MISMATCH — message content has changed.</pre></div><h3>Test Case 3.3 – HMAC-SHA-512 successful verification</h3><p>Input: Message = Hello World; secret key = secret123; received message = Hello World.</p><div class="box out"><pre>Enter your choice: 2
+Enter message: Hello World
+Enter secret key: secret123
+HMAC-SHA-512:
+ca557918b7fce2d9dd4cb841b91634c703c564421ad7d88c70b10e41d202e2e5deededb7a3f66a2cb3212479aa6f858b8276d597e174cfc7a8b96fa84733ebc0
+Enter received message for verification: Hello World
+HMAC verification: SUCCESS — message authentication passed.</pre></div><h3>Test Case 3.4 – HMAC-SHA-512 modified message</h3><p>Input: Original message = Hello World; secret key = secret123; received message = Hello world.</p><div class="box out"><pre>Enter your choice: 2
+Enter message: Hello World
+Enter secret key: secret123
+HMAC-SHA-512:
+ca557918b7fce2d9dd4cb841b91634c703c564421ad7d88c70b10e41d202e2e5deededb7a3f66a2cb3212479aa6f858b8276d597e174cfc7a8b96fa84733ebc0
+Enter received message for verification: Hello world
+HMAC verification: FAILED — message or key does not match.</pre></div><p>Note: The program uses the same entered secret key for generation and verification. This test changes the message; it does not separately test a different verification key.</p><h2>7. Compilation and Execution</h2><p>Save the source code as hash_functions.c. Ensure that GCC and the OpenSSL development files are installed.</p><div class="box code"><button class="copy">Copy</button><pre>gcc hash_functions.c -o hash_functions -lcrypto
+./hash_functions</pre></div><p>On Windows, run the generated executable as hash_functions.exe. The exact compiler command may vary depending on the installed GCC/OpenSSL distribution and include/library paths.</p></section><section id="t3"><h2>8. Execution Procedure</h2><p>Run the program and select option 1 to generate a SHA-512 digest. Enter an original message, note the displayed digest, and then enter either the same message or a modified message for the integrity comparison. A matching message should produce a matching digest; a changed message should normally produce a different digest.</p><p>Select option 2 to generate HMAC-SHA-512. Enter a message and a secret key. When prompted for the received message, enter the same message to test successful verification, or a modified message to test failed verification. The program uses the same entered key for the verification calculation.</p></section><section id="t4"><h2>9. Observations</h2><ul><li>SHA-512 produces a fixed-size 512-bit digest irrespective of the input message length.</li><li>Changing the message changes its SHA-512 digest, enabling a digest comparison to detect content modification.</li><li>SHA-512 alone does not authenticate the sender because it does not use a secret key.</li><li>HMAC-SHA-512 uses a shared secret key and supports both integrity checking and message authentication between parties that possess the key.</li><li>HMAC verification fails when the received message differs from the message used to generate the reference HMAC, provided the same key is used.</li></ul><h2>10. Result</h2><p>SHA-512 and HMAC-SHA-512 were studied and represented through a C program using OpenSSL. The program demonstrates digest generation, message-integrity comparison, HMAC generation and HMAC verification.</p><h2>11. Conclusion</h2><p>SHA-512 is an unkeyed cryptographic hash function that generates a fixed-length digest and can be used for integrity checking when the expected digest is trusted. HMAC-SHA-512 combines SHA-512 with a shared secret key to provide message authentication as well as integrity protection. Therefore, a plain hash and a keyed authentication code serve related but distinct security purposes.</p></section></main>
+<div id="zoom"><img alt=""></div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show('t0');
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.matches('.copy')){const x=t.nextElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>t.textContent='Copied',()=>{getSelection().selectAllChildren(t.nextElementSibling);t.textContent='Press Ctrl+C'})}
+ if(t.matches('figure img')){$('#zoom img').src=t.src;$('#zoom').style.display='block'}
+ if(t.closest('#zoom'))$('#zoom').style.display='none';
+ const p=t.closest('.pick');if(p){const lab=p.closest('.lab');$$('.pick',lab).forEach(b=>b.classList.toggle('on',b===p));$$('.ev',lab).forEach(v=>v.hidden=v.dataset.k!==p.dataset.k)}});
+const v=i=>document.getElementById(i).value,out=(i,t)=>document.getElementById(i).textContent=t,on=(i,f)=>document.getElementById(i).onclick=f,enc=s=>new TextEncoder().encode(s),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');on('h',async()=>{try{const m=enc(v('m')),r=enc(v('r')),d=hex(await crypto.subtle.digest('SHA-512',m)),d2=hex(await crypto.subtle.digest('SHA-512',r));let s=`SHA-512 digest:\n${d}\nIntegrity check: ${d===d2?'MATCH — messages have the same SHA-512 digest.':'MISMATCH — message content has changed.'}`;
+if(v('k')){const k=await crypto.subtle.importKey('raw',enc(v('k')),{name:'HMAC',hash:'SHA-512'},false,['sign','verify']),t=await crypto.subtle.sign('HMAC',k,m);s+=`\n\nHMAC-SHA-512:\n${hex(t)}\nHMAC verification: ${await crypto.subtle.verify('HMAC',k,t,r)?'SUCCESS — message authentication passed.':'FAILED — message or key does not match.'}`}else s+='\n\nEnter a secret key to compute the HMAC.';out('o1',s)}catch(e){out('o1','This needs a secure (https) page. '+e.message)}});</script></body></html>
