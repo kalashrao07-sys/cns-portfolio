@@ -15,8 +15,34 @@ label{display:block;font-size:.85rem;font-weight:600;margin:8px 0 2px}input,text
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.screen{background:#0f172a;color:#d1fae5;border-radius:10px;min-height:48px;white-space:pre-wrap;word-break:break-word}
 .note{font-size:.85rem;color:#5f6b76}.hero{text-align:center}.logo{max-width:340px;width:90%}.bar{height:14px;background:var(--blue);border-radius:4px;min-width:2px}
 #zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto;padding:20px;cursor:zoom-out}#zoom img{display:block;margin:auto;min-width:min(100%,900px);max-width:1400px}
+h4{color:var(--navy);margin:18px 0 6px}.subnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.sub.on{background:var(--navy);color:#fff}
+.how{background:#fff7e0;border:1px solid #f2d27a;border-radius:10px;padding:10px 14px 10px 32px}
+.demo{border-color:var(--blue)}.screen{max-height:460px;overflow:auto;padding:12px 14px;font:13px/1.45 Consolas,Menlo,monospace}.screen .out{white-space:pre-wrap}
+.ask{display:flex;gap:8px;align-items:center;margin-top:8px}.ask[hidden]{display:none}.ask input{flex:1;min-width:80px;background:#1e293b;color:#fff;border-color:#475569}.caret{color:#fbbf24;font:13px Consolas,monospace}
+.mission .ask .caret{color:var(--navy)}.mission .ask input{background:#fff;color:#1f2933}
+.log{min-height:120px}.log .cmd{color:#fbbf24;margin-top:8px}.log .sys{color:#93c5fd}.shot{margin:6px 0;text-align:left}.shot img{max-height:none;border-color:#334155}
+.hud{display:flex;justify-content:space-between;font-weight:600;color:var(--navy)}.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;width:0;background:#4e9a57;transition:width .4s}.goal{font-weight:600}
+.mini{padding:0;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:160px}td code{white-space:nowrap}
+.quiz{margin-top:30px}.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin:10px 0}.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}.opt.good{background:#d9f2dc;border-color:#4e9a57}.opt.bad{background:#fde2dd;border-color:#e4572e}.score{font-size:1.2rem;font-weight:700;color:var(--navy)}
+details summary{cursor:pointer;font-weight:600;color:var(--navy);margin-top:20px}
+.confetti{position:fixed;top:-12px;width:8px;height:14px;z-index:20;animation:fall 2.4s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+.log .outl{white-space:pre;color:#d1fae5}.log>div{white-space:pre-wrap}.log .outl{white-space:pre}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:center;margin:8px 0}
+.bar0{background:#e2e8f0;color:#334155;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13px;word-break:break-all}
+.fwd[hidden]{display:none}.fwin,#app{background:#020617;color:#e5eaf5;border-radius:0 0 10px 10px;padding:16px;margin-bottom:20px}
+.fc,.pc{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;margin:8px 0;align-self:stretch}.fhead{display:flex;justify-content:space-between;align-items:center}.big{font-size:1.4rem}.dim{color:#94a3b8;font-size:13px}.live{color:#34d399}
+.num{font-size:2.2rem;font-weight:700}.g{color:#34d399}.r{color:#f87171}.fc table,.fc td{background:transparent;color:inherit;border-color:#1e293b}
+.bars{display:flex;gap:8px;height:190px;margin-top:20px}.col{flex:1;display:flex;flex-direction:column;text-align:center}.pair{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid #334155}.pair i{width:35%;position:relative;transition:height .5s}.pair em{position:absolute;top:-20px;left:0;right:0;font-style:normal;font-size:12px}.col small{font-size:10px;color:#94a3b8;min-height:30px}
+#donut{width:170px;height:170px;border-radius:50%;margin:12px auto;-webkit-mask:radial-gradient(circle,transparent 45px,#000 46px);mask:radial-gradient(circle,transparent 45px,#000 46px)}#legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;justify-content:center}#legend i{display:inline-block;width:10px;height:10px;margin-right:4px}
+.pnav{display:flex;justify-content:space-between;border-bottom:1px solid #263248;padding-bottom:10px;margin-bottom:10px}.pnav span{color:#55a6ff}.pnav small{color:#9fb0c9}
+#app .pc{max-width:460px;margin:10px auto}#app .wide .pc{max-width:none}#app h3{color:#fff;margin:6px 0}.center{text-align:center}.ic{font-size:40px;text-align:center}
+#app input{background:#0b1527;color:#fff;border-color:#40516c;flex:1;min-width:120px}#app button{background:#2478df;color:#fff;border:0;margin-top:8px}#app button.deny{background:#8e3447}#app form.row{margin:8px 0}
+.perr{background:#3a1c2a;color:#ff9bab;padding:10px;border-radius:7px;margin-top:10px}.perm{background:#172740;border:1px solid #2c405e;border-radius:9px;padding:10px;margin:8px 0}.hint{font-size:13px;color:#9eacc2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.tiles b{display:block;font-size:1.3rem}.tiles small{color:#9eacc2}.res{white-space:pre-wrap;word-break:break-all;background:#081321;border-radius:8px}
 </style></head><body>
-<header><div class="eyebrow">CNS Lab · Experiment 2</div><h1>Performance and Security Analysis of Asymmetric Key Algorithms</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Algorithm</button><button class="tab" data-t="t2">Program</button><button class="tab" data-t="t3">Output &amp; Evidence</button><button class="tab" data-t="t4">Analysis &amp; Result</button></nav><main><section id="t0"><h2>Problem Statement</h2><p>To study and implement asymmetric-key cryptographic techniques using RSA and the Diffie–Hellman key exchange algorithm. The RSA program demonstrates public/private key generation, encryption and decryption. The Diffie–Hellman program demonstrates the exchange of public values and independent generation of a common shared secret by two parties.</p></section><section id="t1"><h2>Algorithm / Procedure</h2><h3>A. RSA Algorithm</h3><p>1. Select two prime numbers p and q.</p><p>2. Calculate n = p × q and Euler&#x27;s totient φ(n) = (p − 1)(q − 1).</p><p>3. Select the public exponent e, where 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1.</p><p>4. Calculate the private exponent d such that (e × d) mod φ(n) = 1.</p><p>5. Verify the key relationship using (e × d) mod φ(n) = 1.</p><p>6. Encrypt the message using C = M^e mod n.</p><p>7. Decrypt the ciphertext using M = C^d mod n.</p><h3>B. Diffie–Hellman Key Exchange</h3><p>1. Agree on public parameters: prime number p and generator g.</p><p>2. Alice selects private value a and calculates A = g^a mod p.</p><p>3. Bob selects private value b and calculates B = g^b mod p.</p><p>4. Alice and Bob exchange their public values A and B.</p><p>5. Alice calculates the shared secret Kₐ = B^a mod p.</p><p>6. Bob calculates the shared secret Kᵦ = A^b mod p.</p><p>7. Compare Kₐ and Kᵦ. If they are equal, the key exchange is successful.</p></section><section id="t2"><div class="lab"><h3>Run RSA</h3><p class="note">A JavaScript version of the C program, with editable values (use small primes).</p><label>p</label><input id="p" value="3"><label>q</label><input id="q" value="11"><label>e</label><input id="e" value="3"><label>message (smaller than n)</label><input id="m" value="4"><div class="row"><button class="run" id="rsa">▶ Run RSA</button></div><pre class="screen" id="o1">Press Run to see the output.</pre></div><div class="lab"><h3>Run Diffie–Hellman</h3><p class="note">A JavaScript version of the C program.</p><label>p</label><input id="P" value="23"><label>g</label><input id="g" value="5"><label>Alice private a</label><input id="a" value="6"><label>Bob private b</label><input id="b" value="15"><div class="row"><button class="run" id="dh">▶ Run exchange</button></div><pre class="screen" id="o2">Press Run to see the output.</pre></div><h2>Program Code</h2><h3>A. RSA – C Implementation</h3><p>The values used are p = 3, q = 11, e = 3 and message = 4. The program calculates d by searching for the modular multiplicative inverse and verifies the RSA key relationship before performing encryption and decryption.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+<header><div class="eyebrow">CNS Lab · Experiment 2</div><h1>Performance and Security Analysis of Asymmetric Key Algorithms</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Algorithm</button><button class="tab" data-t="t2">Programming</button><button class="tab" data-t="t3">Analysis &amp; Result</button></nav><main><section id="t0"><h2>Problem Statement</h2><p>To study and implement asymmetric-key cryptographic techniques using RSA and the Diffie–Hellman key exchange algorithm. The RSA program demonstrates public/private key generation, encryption and decryption. The Diffie–Hellman program demonstrates the exchange of public values and independent generation of a common shared secret by two parties.</p></section><section id="t1"><h2>Algorithm / Procedure</h2><h3>A. RSA Algorithm</h3><p>1. Select two prime numbers p and q.</p><p>2. Calculate n = p × q and Euler&#x27;s totient φ(n) = (p − 1)(q − 1).</p><p>3. Select the public exponent e, where 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1.</p><p>4. Calculate the private exponent d such that (e × d) mod φ(n) = 1.</p><p>5. Verify the key relationship using (e × d) mod φ(n) = 1.</p><p>6. Encrypt the message using C = M^e mod n.</p><p>7. Decrypt the ciphertext using M = C^d mod n.</p><h3>B. Diffie–Hellman Key Exchange</h3><p>1. Agree on public parameters: prime number p and generator g.</p><p>2. Alice selects private value a and calculates A = g^a mod p.</p><p>3. Bob selects private value b and calculates B = g^b mod p.</p><p>4. Alice and Bob exchange their public values A and B.</p><p>5. Alice calculates the shared secret Kₐ = B^a mod p.</p><p>6. Bob calculates the shared secret Kᵦ = A^b mod p.</p><p>7. Compare Kₐ and Kᵦ. If they are equal, the key exchange is successful.</p></section><section id="t2"><div class="subnav"><button class="sub" data-p="rsa">RSA</button><button class="sub" data-p="dh">Diffie–Hellman</button></div><div class="prog" id="rsa"><h3>RSA</h3><p>The C program uses fixed values. Here you can keep them (press Enter) or try your own.</p>
+<h4>Step 1 · The program</h4><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
  
 int main()
 {
@@ -67,18 +93,16 @@ int main()
     printf(&quot;Decrypted message = %d\n&quot;, decrypted);
  
     return 0;
-}</pre></div></section><section id="t3"><h2>Output / Results</h2><div class="box out"><pre>RSA KEY GENERATION
-p = 3, q = 11
-n = 33
-phi(n) = 20
-Public key = (3, 33)
+}</pre></div>
+<h4>Step 2 · Run it</h4><ul class="how"><li>Press Enter at a prompt to keep the program value.</li><li>p and q must be different primes; e must share no factor with (p−1)(q−1); message < p×q.</li></ul>
+<div class="lab term" data-kind="rsa"><div class="row"><button class="run own">▶ Run with my own input</button><button class="demo" data-i="0">▶ Program values</button></div>
+<div class="screen"><span class="out">Press a button to start.</span><form class="ask" hidden><span class="caret">›</span><input autocomplete="off" spellcheck="false" aria-label="Program input" placeholder="type here and press Enter"></form></div>
+<script type="application/json">{"code": "", "demos": [["3", "11", "3", "4"]]}</script></div>
+<h3>Demo inputs and expected outputs</h3><div class="tw"><table><tr><th>Demo</th><th>Type these, one per prompt</th><th>Expected result</th></tr><tr><td>Program values</td><td><code>3<br>11<br>3<br>4</code></td><td><pre class="mini">Public key = (3, 33)
 Private key = (7, 33)
-Key validity: Valid
- 
-RSA ENCRYPTION AND DECRYPTION
-Original message = 4
 Encrypted message = 31
-Decrypted message = 4</pre></div><p>The RSA program generated the public key (3, 33) and private key (7, 33). The calculated private exponent satisfies (3 × 7) mod 20 = 1. The message 4 was encrypted to 31 and successfully decrypted to 4.</p><h3>B. Diffie–Hellman – C Implementation</h3><p>The public parameters are p = 23 and g = 5, and the private values are a = 6 and b = 15. The program presents the exchange in stages and verifies that Alice and Bob calculate the same shared secret.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+Decrypted message = 4</pre></td></tr></table></div><p class="note">To compile on your own machine: <code>gcc program.c -o program</code>. The terminal above is a browser version of this C program with the same prompts and messages.</p></div><div class="prog" id="dh"><h3>Diffie–Hellman</h3><p>Alice and Bob agree on a shared key over a public channel.</p>
+<h4>Step 1 · The program</h4><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
  
 int main()
 {
@@ -122,17 +146,16 @@ int main()
         printf(&quot;Key Exchange Status: Failed\n&quot;);
  
     return 0;
-}</pre></div><h2>Output / Results</h2><div class="box out"><pre>DIFFIE-HELLMAN KEY EXCHANGE
-Public parameters: p = 23, g = 5
- 
-PUBLIC KEY EXCHANGE
-Alice public key = 8
+}</pre></div>
+<h4>Step 2 · Run it</h4><ul class="how"><li>Press Enter at a prompt to keep the program value.</li><li>p must be a prime; g, a and b are whole numbers.</li></ul>
+<div class="lab term" data-kind="dh"><div class="row"><button class="run own">▶ Run with my own input</button><button class="demo" data-i="0">▶ Program values</button></div>
+<div class="screen"><span class="out">Press a button to start.</span><form class="ask" hidden><span class="caret">›</span><input autocomplete="off" spellcheck="false" aria-label="Program input" placeholder="type here and press Enter"></form></div>
+<script type="application/json">{"code": "", "demos": [["23", "5", "6", "15"]]}</script></div>
+<h3>Demo inputs and expected outputs</h3><div class="tw"><table><tr><th>Demo</th><th>Type these, one per prompt</th><th>Expected result</th></tr><tr><td>Program values</td><td><code>23<br>5<br>6<br>15</code></td><td><pre class="mini">Alice public key = 8
 Bob public key = 19
- 
-SHARED SECRET GENERATION
 Alice shared key = 2
 Bob shared key = 2
-Key Exchange Status: Successful</pre></div><p>Alice generated public value 8 and Bob generated public value 19. After exchanging these public values, both independently calculated the shared secret 2. The equality check confirmed successful key establishment.</p></section><section id="t4"><h2>Result</h2><p>Thus, RSA public-key cryptography and the Diffie–Hellman key exchange were studied and demonstrated using C programs. RSA encryption and decryption were verified, and the Diffie–Hellman implementation confirmed that both participants independently derived the same shared secret.</p><h2>Security Observations</h2><p>The RSA parameters used here are intentionally small for an educational demonstration. They are not secure for real-world encryption.</p><p>The Diffie–Hellman parameters are also small demonstration values and do not provide practical security.</p><p>Basic Diffie–Hellman does not authenticate the communicating parties and can be vulnerable to a man-in-the-middle attack if authentication is not provided.</p><p>Diffie–Hellman establishes a shared secret; it does not itself encrypt application data. A suitable symmetric cipher and authenticated protocol are needed for secure communication.</p></section></main>
+Key Exchange Status: Successful</pre></td></tr></table></div><p class="note">To compile on your own machine: <code>gcc program.c -o program</code>. The terminal above is a browser version of this C program with the same prompts and messages.</p></div></section><section id="t3"><h2>Result</h2><p>Thus, RSA public-key cryptography and the Diffie–Hellman key exchange were studied and demonstrated using C programs. RSA encryption and decryption were verified, and the Diffie–Hellman implementation confirmed that both participants independently derived the same shared secret.</p><h2>Security Observations</h2><p>The RSA parameters used here are intentionally small for an educational demonstration. They are not secure for real-world encryption.</p><p>The Diffie–Hellman parameters are also small demonstration values and do not provide practical security.</p><p>Basic Diffie–Hellman does not authenticate the communicating parties and can be vulnerable to a man-in-the-middle attack if authentication is not provided.</p><p>Diffie–Hellman establishes a shared secret; it does not itself encrypt application data. A suitable symmetric cipher and authenticated protocol are needed for secure communication.</p><div class="quiz"><h2>Boss round: 3 questions</h2><div class="q" data-a="2"><p><b>Q1. In RSA, which value stays secret?</b></p><button class="opt" data-o="0">e</button><button class="opt" data-o="1">n</button><button class="opt" data-o="2">d</button><p class="why" hidden>d is the private exponent.</p></div><div class="q" data-a="0"><p><b>Q2. Diffie–Hellman is used to…</b></p><button class="opt" data-o="0">agree on a shared secret</button><button class="opt" data-o="1">hash a file</button><button class="opt" data-o="2">sign a certificate</button><p class="why" hidden>It is a key exchange.</p></div><div class="q" data-a="1"><p><b>Q3. What does basic Diffie–Hellman lack?</b></p><button class="opt" data-o="0">Arithmetic</button><button class="opt" data-o="1">Authentication</button><button class="opt" data-o="2">A prime</button><p class="why" hidden>Without authentication a man-in-the-middle can intervene.</p></div><p class="score"></p></div></section></main>
 <div id="zoom"><img alt=""></div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
 $$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show('t0');
@@ -141,11 +164,88 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.matches('figure img')){$('#zoom img').src=t.src;$('#zoom').style.display='block'}
  if(t.closest('#zoom'))$('#zoom').style.display='none';
  const p=t.closest('.pick');if(p){const lab=p.closest('.lab');$$('.pick',lab).forEach(b=>b.classList.toggle('on',b===p));$$('.ev',lab).forEach(v=>v.hidden=v.dataset.k!==p.dataset.k)}});
-const v=i=>document.getElementById(i).value,out=(i,t)=>document.getElementById(i).textContent=t,on=(i,f)=>document.getElementById(i).onclick=f,enc=s=>new TextEncoder().encode(s),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-const pw=(b,e,m)=>{let r=1n;for(b%=m;e>0n;e>>=1n){if(e&1n)r=r*b%m;b=b*b%m}return r},gcd=(a,b)=>b?gcd(b,a%b):a,prime=n=>{if(n<2n)return false;for(let i=2n;i*i<=n;i++)if(n%i===0n)return false;return true};
-function nums(ids){return ids.map(i=>{if(!/^\d{1,6}$/.test(v(i).trim()))throw Error('Enter whole numbers of up to 6 digits.');return BigInt(v(i))})}
-on('rsa',()=>{try{const[p,q,e,m]=nums(['p','q','e','m']),n=p*q,f=(p-1n)*(q-1n);if(!prime(p)||!prime(q)||p===q)throw Error('p and q must be two different primes.');if(e<=1n||e>=f||gcd(e,f)!==1n)throw Error('Choose e with 1 < e < phi(n) and gcd(e, phi(n)) = 1. phi(n) = '+f);if(m>=n)throw Error('The message must be smaller than n = '+n);
-let[a,b,x,y]=[e,f,1n,0n];while(b){const k=a/b;[a,b]=[b,a-k*b];[x,y]=[y,x-k*y]}const d=(x%f+f)%f,c=pw(m,e,n);
-out('o1',`RSA KEY GENERATION\np = ${p}, q = ${q}\nn = ${n}\nphi(n) = ${f}\nPublic key = (${e}, ${n})\nPrivate key = (${d}, ${n})\nKey validity: ${e*d%f===1n?'Valid':'Invalid'}\n\nRSA ENCRYPTION AND DECRYPTION\nOriginal message = ${m}\nEncrypted message = ${c}\nDecrypted message = ${pw(c,d,n)}`)}catch(x){out('o1',x.message)}});
-on('dh',()=>{try{const[p,g,a,b]=nums(['P','g','a','b']);if(!prime(p))throw Error('p must be prime.');const A=pw(g,a,p),B=pw(g,b,p),s=pw(B,a,p),t=pw(A,b,p);
-out('o2',`DIFFIE-HELLMAN KEY EXCHANGE\nPublic parameters: p = ${p}, g = ${g}\n\nPUBLIC KEY EXCHANGE\nAlice public key = ${A}\nBob public key = ${B}\n\nSHARED SECRET GENERATION\nAlice shared key = ${s}\nBob shared key = ${t}\nKey Exchange Status: ${s===t?'Successful':'Failed'}`)}catch(x){out('o2',x.message)}});</script></body></html>
+const DSA={"p": "0x9491f5bcb4c22be0cdd76c85cc9b816f09560b46ce8a455762da360d7e2b3f6e7c918ff17779fd1d92d00c50dfbfcf7e95ca0a1455dbab62a138214c8337ca4bcefc898c450ee2c488124278259dee2cd599ec7aea5ecd6977f1baa4265d00698ffada5939bf0b887757a325269c6a6b62106b8a9198472fb4cb89d7b4ee52cf29318417caa04a643c355c7ea620fcb180b2c89ea089c015e03d44cf38e3c9448cd49a8e2c384ad77ab587186bace127338fc8e6e3cffb16a7f83a3da3f13133b45bcdb4cb502b971896b3336e59ce054607c8e495c383b42f847955c71cb5a52ad257626c62ec2635dd0a9fe6a7eec3fb230eb77591e30b37bf4cbde9fbc323", "q": "0xe8ae64d6641a28fa92b5c7a5e03ee077d422e499712efcc02b5c7125afa8c3cb", "g": "0x8b9fa1c4513e63d6ac507769690012ee429170cb35a65017962afb37f205790c6b8b686657cc46f9f63d96b2c1d60a6b32cdd65bd81fe78fdb54bccb6a9ade825ccf2473e373a6ea87de9c596fc21bd1b1d82b9e843b81ce185ec59ad0e857212f7599e0bd4b582d50938340736fe8239d1a01c1e2bae93a2567e0b0fbb680756467ca826191f019e5de36244bc2185ed2f3e249a337861708618f2625c076627f50cfd755ba085b7af5485fb156b84ba009ac538638c2fc441dd136ad142cb7fe87b3a62b5151ea836ae9a92956a17708c6c8efc86241607c74b5f1076476378ca6967faa26702f3af1e791e14bd2ec26accfd493a7f9b742fe4d12865fa6d2"};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$$('.sub').forEach(b=>b.onclick=()=>{const s=b.closest('section');$$('.sub',s).forEach(x=>x.classList.toggle('on',x===b));$$('.prog',s).forEach(p=>p.hidden=p.id!==b.dataset.p)});
+$$('.subnav').forEach(n=>$('.sub',n).click());
+function confetti(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#2e74b5','#4e9a57','#f2b134','#e4572e'][i%4];c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+/* ---------- quiz ---------- */
+$$('.quiz').forEach(z=>{let right=0,done=0;$$('.q',z).forEach(q=>$$('.opt',q).forEach(o=>o.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;done++;const ok=o.dataset.o===q.dataset.a;if(ok)right++;o.classList.add(ok?'good':'bad');$$('.opt',q)[+q.dataset.a].classList.add('good');$('.why',q).hidden=false;if(done===$$('.q',z).length){$('.score',z).textContent=`You scored ${right}/${done}${right===done?' 🏆 Perfect!':''}`;if(right===done)confetti()}}))});
+/* ---------- command missions ---------- */
+$$('.mission').forEach(m=>{const S=JSON.parse($('script',m).textContent),log=$('.log',m),form=$('form',m),inp=$('input',m),btn=$('.run',form),prompt=$('.caret',m).textContent;let at=0,xp=0,busy=false,gen=0;
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ function hud(){$('.count',m).textContent=`Step ${Math.min(at+1,S.length)} of ${S.length}`;$('.xp',m).textContent=`⭐ ${xp} XP`;$('.meter i',m).style.width=at/S.length*100+'%';
+  const done=at>=S.length;$('.goal',m).textContent=done?'🏆 Mission complete! Try the boss round in Analysis & Result.':'Next goal: '+S[at].goal;inp.placeholder=done?'':S[at].cmd;inp.disabled=btn.disabled=done}
+ function add(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;log.appendChild(e);return e}
+ function result(s){if(s.note)add('div','sys',s.note);s.img.forEach(u=>{const f=add('figure','shot'),i=document.createElement('img');i.src=u;i.alt='Recorded output';i.onload=()=>log.scrollTop=log.scrollHeight;f.appendChild(i)})}
+ form.onsubmit=async e=>{e.preventDefault();if(busy||at>=S.length)return;const s=S[at],typed=norm(inp.value),mine=gen;
+  if(typed&&typed!==norm(s.cmd)){add('div','sys','Not quite. Expected: '+s.cmd);log.scrollTop=log.scrollHeight;return}
+  busy=true;inp.value='';const line=add('div','cmd',prompt+' ');for(const ch of s.cmd){line.textContent+=ch;if(s.cmd.length<90)await sleep(12)}await sleep(250);if(mine!==gen)return;
+  result(s);xp+=typed?20:10;at++;busy=false;hud();log.scrollTop=log.scrollHeight;if(at===S.length)confetti()};
+ $('.skip',m).onclick=()=>{gen++;busy=false;S.slice(at).forEach(s=>{add('div','cmd',prompt+' '+s.cmd);result(s)});at=S.length;hud()};
+ $('.again',m).onclick=()=>{gen++;busy=false;at=xp=0;log.textContent='';hud()};hud()});
+/* ---------- program terminals ---------- */
+let pyP;function loadPy(){return pyP||(pyP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>window.loadPyodide().then(ok,no);s.onerror=()=>{pyP=null;s.remove();no(Error('Could not load Python. Check the internet connection.'))};document.head.appendChild(s)}))}
+const DRIVER=`
+import builtins,io,contextlib,json
+class NeedInput(BaseException): pass
+def _run(code,values):
+    lines=iter(json.loads(values)); buf=io.StringIO(); more=False
+    def inp(prompt=""):
+        print(prompt,end="")
+        try: v=next(lines)
+        except StopIteration: raise NeedInput()
+        print(v); return v
+    with contextlib.redirect_stdout(buf):
+        try: exec(code,{"__name__":"__main__","input":inp})
+        except NeedInput: more=True
+        except Exception as e: print(type(e).__name__+": "+str(e))
+    return json.dumps([buf.getvalue(),more])
+`;
+const u8enc=s=>new TextEncoder().encode(s),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const pw=(b,e,m)=>{let r=1n;for(b%=m;e>0n;e>>=1n){if(e&1n)r=r*b%m;b=b*b%m}return r},gcd=(a,b)=>b?gcd(b,a%b):a;
+const prime=n=>{if(n<2n)return false;for(let i=2n;i*i<=n;i++)if(n%i===0n)return false;return true};
+const inv=(a,m)=>{let[r0,r1,x0,x1]=[a%m,m,1n,0n];while(r1){const k=r0/r1;[r0,r1]=[r1,r0-k*r1];[x0,x1]=[x1,x0-k*x1]}return(x0%m+m)%m};
+const rand=(q)=>{const a=crypto.getRandomValues(new Uint8Array(40));return BigInt('0x'+hx(a))%(q-1n)+1n};
+async function dsaKit(msg){const p=BigInt(DSA.p),q=BigInt(DSA.q),g=BigInt(DSA.g),x=rand(q),y=pw(g,x,p),H=async m=>BigInt('0x'+hx(await crypto.subtle.digest('SHA-256',u8enc(m))));
+ const h=await H(msg);let r=0n,s=0n;while(!r||!s){const k=rand(q);r=pw(g,k,p)%q;s=inv(k,q)*(h+x*r)%q}
+ const ilen=v=>{let t=v.toString(16);if(t.length%2)t='0'+t;return 2+t.length/2+(parseInt(t[0],16)>7?1:0)};
+ return{length:2+ilen(r)+ilen(s),verify:async m=>{const w=inv(s,q),u=await H(m)*w%q;return pw(g,u,p)*pw(y,r*w%q,p)%p%q===r}}}
+async function rsaKit(msg){const a='RSASSA-PKCS1-v1_5',k=await crypto.subtle.generateKey({name:a,modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['sign','verify']),sig=await crypto.subtle.sign(a,k.privateKey,u8enc(msg));return{length:sig.byteLength,verify:m=>crypto.subtle.verify(a,k.publicKey,sig,u8enc(m))}}
+const C={
+ async rsa(io){const p=await io.num('p (a prime)',3),q=await io.num('q (another prime)',11),e=await io.num('e',3),m=await io.num('message',4);
+  if(!prime(p)||!prime(q)||p===q)return io.sys('p and q must be two different primes.');const n=p*q,f=(p-1n)*(q-1n);
+  if(e<=1n||e>=f||gcd(e,f)!==1n)return io.sys(`Choose 1 < e < ${f} with gcd(e, ${f}) = 1.`);if(m>=n)return io.sys('The message must be smaller than n = '+n);
+  const d=inv(e,f),c=pw(m,e,n);io.print(`RSA KEY GENERATION\np = ${p}, q = ${q}\nn = ${n}\nphi(n) = ${f}\nPublic key = (${e}, ${n})\nPrivate key = (${d}, ${n})\nKey validity: ${d&&e*d%f===1n?'Valid':'Invalid'}\n\nRSA ENCRYPTION AND DECRYPTION\nOriginal message = ${m}\nEncrypted message = ${c}\nDecrypted message = ${pw(c,d,n)}\n`)},
+ async dh(io){const p=await io.num('p (a prime)',23),g=await io.num('g',5),a=await io.num("Alice's private a",6),b=await io.num("Bob's private b",15);
+  if(!prime(p))return io.sys('p must be prime.');const A=pw(g,a,p),B=pw(g,b,p),s=pw(B,a,p),t=pw(A,b,p);
+  io.print(`DIFFIE-HELLMAN KEY EXCHANGE\nPublic parameters: p = ${p}, g = ${g}\n\nPUBLIC KEY EXCHANGE\nAlice public key = ${A}\nBob public key = ${B}\n\nSHARED SECRET GENERATION\nAlice shared key = ${s}\nBob shared key = ${t}\nKey Exchange Status: ${s===t?'Successful':'Failed'}\n`)},
+ async hash(io){const bar='============================================\n';for(;;){io.print(`\n${bar}       CRYPTOGRAPHIC HASH FUNCTIONS\n${bar}1. Generate SHA-512 and check message integrity\n2. Generate and verify HMAC-SHA-512\n3. Exit\n`);
+  const c=parseInt(await io.input('Enter your choice: '));
+  if(c===1){const m=await io.input('Enter message: '),d=hx(await crypto.subtle.digest('SHA-512',u8enc(m)));io.print(`\nSHA-512 digest (512 bits / 128 hexadecimal characters):\n${d}\n`);const r=await io.input('\nEnter a message to check integrity (or re-enter the same message): ');io.print(d===hx(await crypto.subtle.digest('SHA-512',u8enc(r)))?'Integrity check: MATCH — messages have the same SHA-512 digest.\n':'Integrity check: MISMATCH — message content has changed.\n')}
+  else if(c===2){const m=await io.input('Enter message: '),kt=await io.input('Enter secret key: ');if(!kt){io.sys('This browser version needs a non-empty key.');continue}const k=await crypto.subtle.importKey('raw',u8enc(kt),{name:'HMAC',hash:'SHA-512'},false,['sign','verify']),t=await crypto.subtle.sign('HMAC',k,u8enc(m));io.print(`\nHMAC-SHA-512:\n${hx(t)}\n`);const r=await io.input('\nEnter received message for verification: ');io.print(await crypto.subtle.verify('HMAC',k,t,u8enc(r))?'HMAC verification: SUCCESS — message authentication passed.\n':'HMAC verification: FAILED — message or key does not match.\n')}
+  else if(c===3)return io.print('Exiting program.\n');else io.print('Invalid choice. Please select 1, 2, or 3.\n')}},
+ async sig(io){const bar='============================================\n';for(;;){io.print(`\n${bar}       DIGITAL SIGNATURE ALGORITHMS\n${bar}1. RSA Digital Signature\n2. DSA Digital Signature\n3. Exit\n`);
+  const c=parseInt(await io.input('Enter your choice: '));if(c===3)return io.print('Exiting program.\n');if(c!==1&&c!==2){io.print('Invalid choice. Select 1, 2, or 3.\n');continue}
+  const name=c===1?'RSA':'DSA';io.print(`\n========== ${name} DIGITAL SIGNATURE ==========\n`);const m=await io.input('Enter message to sign: ');io.print(`Generating ${name} key pair...\n`);await sleep(50);
+  const k=await(c===1?rsaKit:dsaKit)(m);io.print(`Signature generated successfully.\nSignature size: ${k.length} bytes\nVerification of original message: ${await k.verify(m)?'SUCCESS':'FAILED or ERROR'}\n`);
+  const r=await io.input('Enter message for tampering test: ');io.print(await k.verify(r)?'Verification of entered message: SUCCESS\n':'Verification of entered message: FAILED (message/signature mismatch)\n')}}};
+$$('.term').forEach(t=>{const cfg=JSON.parse($('script',t).textContent),kind=t.dataset.kind,out=$('.out',t),form=$('form',t),inp=$('input',t),scr=$('.screen',t);let gen=0,waiting=null;
+ const bottom=()=>scr.scrollTop=scr.scrollHeight;
+ const ask=()=>new Promise(res=>{form.hidden=false;bottom();inp.focus({preventScroll:true});waiting=res});
+ form.onsubmit=e=>{e.preventDefault();if(!waiting)return;const v=inp.value;inp.value='';form.hidden=true;const w=waiting;waiting=null;w(v)};
+ async function start(queue){const mine=++gen;waiting=null;form.hidden=true;out.textContent='';const q=queue?[...queue]:[];
+  const live=()=>{if(mine!==gen)throw 'stop'};
+  const next=async()=>{if(q.length){await sleep(180);live();return q.shift()}const v=await ask();live();return v};
+  const io={print:s=>{live();out.textContent+=s;bottom()},sys:s=>io.print('⚠ '+s+'\n'),
+   input:async p=>{io.print(p);const v=await next();io.print(v+'\n');return v},
+   num:async(label,def)=>{const v=(await io.input(`${label} [program value ${def}]: `)).trim()||String(def);if(!/^\d{1,6}$/.test(v)){io.sys('Enter a whole number of up to 6 digits.');throw 'stop'}return BigInt(v)}};
+  try{
+   if(kind==='py'){out.textContent='Starting Python (the first time takes a few seconds)...';const py=await loadPy();live();py.runPython(DRIVER);const f=py.globals.get('_run'),values=[];
+    for(;;){const[text,more]=JSON.parse(f(cfg.code,JSON.stringify(values)));out.textContent=text;bottom();if(!more)break;values.push(await next())}}
+   else await C[kind](io);
+   io.print('\n[program finished]\n')}
+  catch(e){if(e!=='stop'&&mine===gen)out.textContent+='\n'+(e.message||e)}}
+ $('.own',t).onclick=()=>start();
+ $$('.demo',t).forEach(b=>b.onclick=()=>start(cfg.demos[+b.dataset.i]))});
+</script></body></html>
