@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance and Security Analysis of Asymmetric Key Algorithms</title><style>:root{--navy:#17365d;--blue:#2e74b5;--bg:#f6f8fb;--line:#d8e1ec}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1f2933}
+header{background:var(--navy);color:#fff;padding:22px 20px}header h1{margin:4px 0 0;font-size:1.45rem;line-height:1.3}.eyebrow{font-size:.8rem;letter-spacing:.06em;opacity:.8}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.tab.on,button.run,button.pick.on{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.6;cursor:wait}
+main{max-width:920px;margin:auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;font-size:1.25rem;margin-top:28px}h3{color:var(--blue);font-size:1.05rem}
+.box{position:relative;border-radius:10px;margin:12px 0;border:1px solid var(--line);background:#fff;border-left:4px solid var(--blue)}.box.out{background:#eef7ee;border-left-color:#4e9a57}
+pre{margin:0;padding:12px 14px;overflow:auto;max-height:420px;font:13px/1.45 Consolas,Menlo,monospace}.copy{position:absolute;right:8px;top:8px;font-size:.75rem;padding:2px 9px}
+figure{margin:18px 0;text-align:center}figure img{max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}figcaption{font-size:.85rem;color:#5f6b76}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.lab{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:16px;margin:0 0 24px}.lab h3{margin-top:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:8px 0 2px}input,textarea,select{width:100%;font:14px Consolas,Menlo,monospace;padding:8px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.screen{background:#0f172a;color:#d1fae5;border-radius:10px;min-height:48px;white-space:pre-wrap;word-break:break-word}
+.note{font-size:.85rem;color:#5f6b76}.hero{text-align:center}.logo{max-width:340px;width:90%}.bar{height:14px;background:var(--blue);border-radius:4px;min-width:2px}
+#zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto;padding:20px;cursor:zoom-out}#zoom img{display:block;margin:auto;min-width:min(100%,900px);max-width:1400px}
+</style></head><body>
+<header><div class="eyebrow">CNS Lab · Experiment 2</div><h1>Performance and Security Analysis of Asymmetric Key Algorithms</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Algorithm</button><button class="tab" data-t="t2">Program</button><button class="tab" data-t="t3">Output &amp; Evidence</button><button class="tab" data-t="t4">Analysis &amp; Result</button></nav><main><section id="t0"><h2>Problem Statement</h2><p>To study and implement asymmetric-key cryptographic techniques using RSA and the Diffie–Hellman key exchange algorithm. The RSA program demonstrates public/private key generation, encryption and decryption. The Diffie–Hellman program demonstrates the exchange of public values and independent generation of a common shared secret by two parties.</p></section><section id="t1"><h2>Algorithm / Procedure</h2><h3>A. RSA Algorithm</h3><p>1. Select two prime numbers p and q.</p><p>2. Calculate n = p × q and Euler&#x27;s totient φ(n) = (p − 1)(q − 1).</p><p>3. Select the public exponent e, where 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1.</p><p>4. Calculate the private exponent d such that (e × d) mod φ(n) = 1.</p><p>5. Verify the key relationship using (e × d) mod φ(n) = 1.</p><p>6. Encrypt the message using C = M^e mod n.</p><p>7. Decrypt the ciphertext using M = C^d mod n.</p><h3>B. Diffie–Hellman Key Exchange</h3><p>1. Agree on public parameters: prime number p and generator g.</p><p>2. Alice selects private value a and calculates A = g^a mod p.</p><p>3. Bob selects private value b and calculates B = g^b mod p.</p><p>4. Alice and Bob exchange their public values A and B.</p><p>5. Alice calculates the shared secret Kₐ = B^a mod p.</p><p>6. Bob calculates the shared secret Kᵦ = A^b mod p.</p><p>7. Compare Kₐ and Kᵦ. If they are equal, the key exchange is successful.</p></section><section id="t2"><div class="lab"><h3>Run RSA</h3><p class="note">A JavaScript version of the C program, with editable values (use small primes).</p><label>p</label><input id="p" value="3"><label>q</label><input id="q" value="11"><label>e</label><input id="e" value="3"><label>message (smaller than n)</label><input id="m" value="4"><div class="row"><button class="run" id="rsa">▶ Run RSA</button></div><pre class="screen" id="o1">Press Run to see the output.</pre></div><div class="lab"><h3>Run Diffie–Hellman</h3><p class="note">A JavaScript version of the C program.</p><label>p</label><input id="P" value="23"><label>g</label><input id="g" value="5"><label>Alice private a</label><input id="a" value="6"><label>Bob private b</label><input id="b" value="15"><div class="row"><button class="run" id="dh">▶ Run exchange</button></div><pre class="screen" id="o2">Press Run to see the output.</pre></div><h2>Program Code</h2><h3>A. RSA – C Implementation</h3><p>The values used are p = 3, q = 11, e = 3 and message = 4. The program calculates d by searching for the modular multiplicative inverse and verifies the RSA key relationship before performing encryption and decryption.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+ 
+int main()
+{
+    int p = 3, q = 11;
+    int n, phi, e = 3, d = 0;
+    int message = 4;
+    int cipher = 1, decrypted = 1;
+    int i, keyValid = 0;
+ 
+    /* Step 1: Calculate modulus and Euler&#x27;s totient */
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+ 
+    /* Step 2: Calculate private exponent d */
+    for (i = 1; i &lt; phi; i++)
+    {
+        if ((e * i) % phi == 1)
+        {
+            d = i;
+            break;
+        }
+    }
+ 
+    /* Step 3: Verify the RSA key relationship */
+    if (d != 0 &amp;&amp; (e * d) % phi == 1)
+        keyValid = 1;
+ 
+    printf(&quot;RSA KEY GENERATION\n&quot;);
+    printf(&quot;p = %d, q = %d\n&quot;, p, q);
+    printf(&quot;n = %d\n&quot;, n);
+    printf(&quot;phi(n) = %d\n&quot;, phi);
+    printf(&quot;Public key = (%d, %d)\n&quot;, e, n);
+    printf(&quot;Private key = (%d, %d)\n&quot;, d, n);
+    printf(&quot;Key validity: %s\n&quot;,
+           keyValid ? &quot;Valid&quot; : &quot;Invalid&quot;);
+ 
+    /* Step 4: Encryption: C = M^e mod n */
+    for (i = 0; i &lt; e; i++)
+        cipher = (cipher * message) % n;
+ 
+    /* Step 5: Decryption: M = C^d mod n */
+    for (i = 0; i &lt; d; i++)
+        decrypted = (decrypted * cipher) % n;
+ 
+    printf(&quot;\nRSA ENCRYPTION AND DECRYPTION\n&quot;);
+    printf(&quot;Original message = %d\n&quot;, message);
+    printf(&quot;Encrypted message = %d\n&quot;, cipher);
+    printf(&quot;Decrypted message = %d\n&quot;, decrypted);
+ 
+    return 0;
+}</pre></div></section><section id="t3"><h2>Output / Results</h2><div class="box out"><pre>RSA KEY GENERATION
+p = 3, q = 11
+n = 33
+phi(n) = 20
+Public key = (3, 33)
+Private key = (7, 33)
+Key validity: Valid
+ 
+RSA ENCRYPTION AND DECRYPTION
+Original message = 4
+Encrypted message = 31
+Decrypted message = 4</pre></div><p>The RSA program generated the public key (3, 33) and private key (7, 33). The calculated private exponent satisfies (3 × 7) mod 20 = 1. The message 4 was encrypted to 31 and successfully decrypted to 4.</p><h3>B. Diffie–Hellman – C Implementation</h3><p>The public parameters are p = 23 and g = 5, and the private values are a = 6 and b = 15. The program presents the exchange in stages and verifies that Alice and Bob calculate the same shared secret.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+ 
+int main()
+{
+    int p = 23, g = 5;
+    int a = 6, b = 15;
+    int A = 1, B = 1;
+    int keyAlice = 1, keyBob = 1;
+    int i;
+ 
+    printf(&quot;DIFFIE-HELLMAN KEY EXCHANGE\n&quot;);
+    printf(&quot;Public parameters: p = %d, g = %d\n&quot;, p, g);
+ 
+    /* Step 1: Alice calculates public key A = g^a mod p */
+    for (i = 1; i &lt;= a; i++)
+        A = (A * g) % p;
+ 
+    /* Step 2: Bob calculates public key B = g^b mod p */
+    for (i = 1; i &lt;= b; i++)
+        B = (B * g) % p;
+ 
+    printf(&quot;\nPUBLIC KEY EXCHANGE\n&quot;);
+    printf(&quot;Alice public key = %d\n&quot;, A);
+    printf(&quot;Bob public key = %d\n&quot;, B);
+ 
+    /* Step 3: Alice calculates shared key B^a mod p */
+    for (i = 1; i &lt;= a; i++)
+        keyAlice = (keyAlice * B) % p;
+ 
+    /* Step 4: Bob calculates shared key A^b mod p */
+    for (i = 1; i &lt;= b; i++)
+        keyBob = (keyBob * A) % p;
+ 
+    printf(&quot;\nSHARED SECRET GENERATION\n&quot;);
+    printf(&quot;Alice shared key = %d\n&quot;, keyAlice);
+    printf(&quot;Bob shared key = %d\n&quot;, keyBob);
+ 
+    /* Step 5: Verify that both parties obtained the same key */
+    if (keyAlice == keyBob)
+        printf(&quot;Key Exchange Status: Successful\n&quot;);
+    else
+        printf(&quot;Key Exchange Status: Failed\n&quot;);
+ 
+    return 0;
+}</pre></div><h2>Output / Results</h2><div class="box out"><pre>DIFFIE-HELLMAN KEY EXCHANGE
+Public parameters: p = 23, g = 5
+ 
+PUBLIC KEY EXCHANGE
+Alice public key = 8
+Bob public key = 19
+ 
+SHARED SECRET GENERATION
+Alice shared key = 2
+Bob shared key = 2
+Key Exchange Status: Successful</pre></div><p>Alice generated public value 8 and Bob generated public value 19. After exchanging these public values, both independently calculated the shared secret 2. The equality check confirmed successful key establishment.</p></section><section id="t4"><h2>Result</h2><p>Thus, RSA public-key cryptography and the Diffie–Hellman key exchange were studied and demonstrated using C programs. RSA encryption and decryption were verified, and the Diffie–Hellman implementation confirmed that both participants independently derived the same shared secret.</p><h2>Security Observations</h2><p>The RSA parameters used here are intentionally small for an educational demonstration. They are not secure for real-world encryption.</p><p>The Diffie–Hellman parameters are also small demonstration values and do not provide practical security.</p><p>Basic Diffie–Hellman does not authenticate the communicating parties and can be vulnerable to a man-in-the-middle attack if authentication is not provided.</p><p>Diffie–Hellman establishes a shared secret; it does not itself encrypt application data. A suitable symmetric cipher and authenticated protocol are needed for secure communication.</p></section></main>
+<div id="zoom"><img alt=""></div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show('t0');
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.matches('.copy')){const x=t.nextElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>t.textContent='Copied',()=>{getSelection().selectAllChildren(t.nextElementSibling);t.textContent='Press Ctrl+C'})}
+ if(t.matches('figure img')){$('#zoom img').src=t.src;$('#zoom').style.display='block'}
+ if(t.closest('#zoom'))$('#zoom').style.display='none';
+ const p=t.closest('.pick');if(p){const lab=p.closest('.lab');$$('.pick',lab).forEach(b=>b.classList.toggle('on',b===p));$$('.ev',lab).forEach(v=>v.hidden=v.dataset.k!==p.dataset.k)}});
+const v=i=>document.getElementById(i).value,out=(i,t)=>document.getElementById(i).textContent=t,on=(i,f)=>document.getElementById(i).onclick=f,enc=s=>new TextEncoder().encode(s),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const pw=(b,e,m)=>{let r=1n;for(b%=m;e>0n;e>>=1n){if(e&1n)r=r*b%m;b=b*b%m}return r},gcd=(a,b)=>b?gcd(b,a%b):a,prime=n=>{if(n<2n)return false;for(let i=2n;i*i<=n;i++)if(n%i===0n)return false;return true};
+function nums(ids){return ids.map(i=>{if(!/^\d{1,6}$/.test(v(i).trim()))throw Error('Enter whole numbers of up to 6 digits.');return BigInt(v(i))})}
+on('rsa',()=>{try{const[p,q,e,m]=nums(['p','q','e','m']),n=p*q,f=(p-1n)*(q-1n);if(!prime(p)||!prime(q)||p===q)throw Error('p and q must be two different primes.');if(e<=1n||e>=f||gcd(e,f)!==1n)throw Error('Choose e with 1 < e < phi(n) and gcd(e, phi(n)) = 1. phi(n) = '+f);if(m>=n)throw Error('The message must be smaller than n = '+n);
+let[a,b,x,y]=[e,f,1n,0n];while(b){const k=a/b;[a,b]=[b,a-k*b];[x,y]=[y,x-k*y]}const d=(x%f+f)%f,c=pw(m,e,n);
+out('o1',`RSA KEY GENERATION\np = ${p}, q = ${q}\nn = ${n}\nphi(n) = ${f}\nPublic key = (${e}, ${n})\nPrivate key = (${d}, ${n})\nKey validity: ${e*d%f===1n?'Valid':'Invalid'}\n\nRSA ENCRYPTION AND DECRYPTION\nOriginal message = ${m}\nEncrypted message = ${c}\nDecrypted message = ${pw(c,d,n)}`)}catch(x){out('o1',x.message)}});
+on('dh',()=>{try{const[p,g,a,b]=nums(['P','g','a','b']);if(!prime(p))throw Error('p must be prime.');const A=pw(g,a,p),B=pw(g,b,p),s=pw(B,a,p),t=pw(A,b,p);
+out('o2',`DIFFIE-HELLMAN KEY EXCHANGE\nPublic parameters: p = ${p}, g = ${g}\n\nPUBLIC KEY EXCHANGE\nAlice public key = ${A}\nBob public key = ${B}\n\nSHARED SECRET GENERATION\nAlice shared key = ${s}\nBob shared key = ${t}\nKey Exchange Status: ${s===t?'Successful':'Failed'}`)}catch(x){out('o2',x.message)}});</script></body></html>
