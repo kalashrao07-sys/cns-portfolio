@@ -1,0 +1,1401 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance and Security Analysis of Symmetric Key Algorithms</title><style>:root{--navy:#17365d;--blue:#2e74b5;--bg:#f6f8fb;--line:#d8e1ec}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1f2933}
+header{background:var(--navy);color:#fff;padding:22px 20px}header h1{margin:4px 0 0;font-size:1.45rem;line-height:1.3}.eyebrow{font-size:.8rem;letter-spacing:.06em;opacity:.8}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.tab.on,button.run,button.pick.on{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.6;cursor:wait}
+main{max-width:920px;margin:auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;font-size:1.25rem;margin-top:28px}h3{color:var(--blue);font-size:1.05rem}
+.box{position:relative;border-radius:10px;margin:12px 0;border:1px solid var(--line);background:#fff;border-left:4px solid var(--blue)}.box.out{background:#eef7ee;border-left-color:#4e9a57}
+pre{margin:0;padding:12px 14px;overflow:auto;max-height:420px;font:13px/1.45 Consolas,Menlo,monospace}.copy{position:absolute;right:8px;top:8px;font-size:.75rem;padding:2px 9px}
+figure{margin:18px 0;text-align:center}figure img{max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}figcaption{font-size:.85rem;color:#5f6b76}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.lab{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:16px;margin:0 0 24px}.lab h3{margin-top:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:8px 0 2px}input,textarea,select{width:100%;font:14px Consolas,Menlo,monospace;padding:8px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.screen{background:#0f172a;color:#d1fae5;border-radius:10px;min-height:48px;white-space:pre-wrap;word-break:break-word}
+.note{font-size:.85rem;color:#5f6b76}.hero{text-align:center}.logo{max-width:340px;width:90%}.bar{height:14px;background:var(--blue);border-radius:4px;min-width:2px}
+#zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto;padding:20px;cursor:zoom-out}#zoom img{display:block;margin:auto;min-width:min(100%,900px);max-width:1400px}
+</style></head><body>
+<header><div class="eyebrow">CNS Lab · Experiment 1</div><h1>Performance and Security Analysis of Symmetric Key Algorithms</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Caesar Cipher</button><button class="tab" data-t="t2">Monoalphabetic Cipher</button><button class="tab" data-t="t3">Playfair Cipher</button><button class="tab" data-t="t4">Hill Cipher</button><button class="tab" data-t="t5">Mini AES</button><button class="tab" data-t="t6">Simplified DES</button><button class="tab" data-t="t7">RC4</button><button class="tab" data-t="t8">Result</button></nav><main><section id="t0"><h3>Problem Statement</h3><p>To study and implement classical substitution ciphers and selected symmetric-key encryption algorithms using Python, observe their encryption and decryption processes, and analyze their basic performance and security characteristics. The implementations demonstrate Caesar, Monoalphabetic, Playfair and Hill ciphers, followed by educational implementations of Mini AES, Simplified DES and RC4.</p><h3>Algorithm / Procedure</h3><p>The experiment is performed using Python. For each algorithm, a plaintext and key are supplied, encryption is performed to obtain ciphertext, and the corresponding decryption operation is applied to recover the plaintext. The recovered text or block is compared with the original input wherever applicable.</p><ul><li>Caesar Cipher: shift each alphabetic character by a fixed key value modulo 26. Decryption applies the negative shift.</li><li>Monoalphabetic Cipher: replace each plaintext letter using a fixed substitution alphabet. Decryption uses the inverse substitution table.</li><li>Playfair Cipher: construct a 5 × 5 key matrix (I/J share one cell), prepare plaintext into digraphs, and apply same-row, same-column or rectangle rules. Decryption reverses the row/column movement. Filler X characters may remain in the recovered text.</li><li>Hill Cipher: map letters to numbers 0–25 and multiply each plaintext block by a key matrix modulo 26. Decryption uses the modular inverse of the key matrix; the determinant must be relatively prime to 26.</li><li>Mini AES: process a four-nibble state through educational SubBytes, ShiftRows, MixColumns and AddRoundKey transformations. Decryption applies the inverse transformations in reverse order. This implementation is a teaching model, not the standardized AES algorithm.</li><li>Simplified DES: process an 8-bit block using initial/final permutations and a Feistel network with a small S-box and round keys. Decryption uses the same Feistel structure with round keys in reverse order. This is not full DES.</li><li>RC4: generate a keystream using the Key Scheduling Algorithm (KSA) and Pseudo-Random Generation Algorithm (PRGA), then XOR the keystream with plaintext bytes. The same operation decrypts ciphertext.</li></ul></section><section id="t1"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Input</label><textarea rows="3">HELLO WORLD
+3</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"text = input(\"Enter text: \")\nkey = int(input(\"Enter key: \"))\n \ndef caesar_encrypt(message, shift):\n    result = \"\"\n    for ch in message:\n        if ch.isalpha() and ch.isascii():\n            start = ord('A') if ch.isupper() else ord('a')\n            result += chr((ord(ch) - start + shift) % 26 + start)\n        else:\n            result += ch\n    return result\n \ndef caesar_decrypt(ciphertext, shift):\n    return caesar_encrypt(ciphertext, -shift)\n \nciphertext = caesar_encrypt(text, key)\nplaintext = caesar_decrypt(ciphertext, key)\nprint(\"Encrypted:\", ciphertext)\nprint(\"Decrypted:\", plaintext)"</script></div><h2>1.1 Caesar Cipher</h2><h3>Working Principle</h3><p>A shift of 3 moves each alphabetic character three positions forward. Decryption applies a shift of −3.</p><h3>Test Input</h3><p>HELLO WORLD; Key/setting: 3</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>text = input(&quot;Enter text: &quot;)
+key = int(input(&quot;Enter key: &quot;))
+ 
+def caesar_encrypt(message, shift):
+    result = &quot;&quot;
+    for ch in message:
+        if ch.isalpha() and ch.isascii():
+            start = ord(&#x27;A&#x27;) if ch.isupper() else ord(&#x27;a&#x27;)
+            result += chr((ord(ch) - start + shift) % 26 + start)
+        else:
+            result += ch
+    return result
+ 
+def caesar_decrypt(ciphertext, shift):
+    return caesar_encrypt(ciphertext, -shift)
+ 
+ciphertext = caesar_encrypt(text, key)
+plaintext = caesar_decrypt(ciphertext, key)
+print(&quot;Encrypted:&quot;, ciphertext)
+print(&quot;Decrypted:&quot;, plaintext)</pre></div><h3>Output / Results</h3><div class="box out"><pre>Encrypted: KHOOR ZRUOG
+Decrypted: HELLO WORLD</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t2"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Input</label><textarea rows="3">HELLO WORLD</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"plain = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ncipher = \"QWERTYUIOPASDFGHJKLZXCVBNM\"\n \ntext = input(\"Enter text: \").upper()\n \ndef encrypt(message):\n    result = \"\"\n    for ch in message:\n        result += cipher[plain.index(ch)] if ch in plain else ch\n    return result\n \ndef decrypt(message):\n    result = \"\"\n    for ch in message:\n        result += plain[cipher.index(ch)] if ch in cipher else ch\n    return result\n \nciphertext = encrypt(text)\nprint(\"Encrypted:\", ciphertext)\nprint(\"Decrypted:\", decrypt(ciphertext))"</script></div><h2>1.2 Monoalphabetic Cipher</h2><h3>Working Principle</h3><p>A fixed substitution alphabet maps each plaintext letter to a corresponding ciphertext letter. The inverse mapping recovers the input.</p><h3>Test Input</h3><p>HELLO WORLD</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>plain = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;
+cipher = &quot;QWERTYUIOPASDFGHJKLZXCVBNM&quot;
+ 
+text = input(&quot;Enter text: &quot;).upper()
+ 
+def encrypt(message):
+    result = &quot;&quot;
+    for ch in message:
+        result += cipher[plain.index(ch)] if ch in plain else ch
+    return result
+ 
+def decrypt(message):
+    result = &quot;&quot;
+    for ch in message:
+        result += plain[cipher.index(ch)] if ch in cipher else ch
+    return result
+ 
+ciphertext = encrypt(text)
+print(&quot;Encrypted:&quot;, ciphertext)
+print(&quot;Decrypted:&quot;, decrypt(ciphertext))</pre></div><h3>Output / Results</h3><div class="box out"><pre>Encrypted: ITSSG VGKSR
+Decrypted: HELLO WORLD</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t3"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Input</label><textarea rows="3">MONARCHY
+INSTRUMENTS</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"key = input(\"Enter key: \").upper().replace(\"J\", \"I\")\ntext = input(\"Enter plaintext: \").upper().replace(\"J\", \"I\")\n \n# Construct the 5x5 key matrix (I and J share one cell).\nletters = \"\"\nfor ch in key + \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":\n    if ch.isalpha() and ch != \"J\" and ch not in letters:\n        letters += ch\nmatrix = [letters[i:i + 5] for i in range(0, 25, 5)]\n \nprint(\"\\nKey Matrix:\")\nfor row in matrix:\n    print(\" \".join(row))\n \ndef prepare_text(message):\n    message = \"\".join(ch for ch in message if ch.isalpha()).replace(\"J\", \"I\")\n    pairs = []\n    i = 0\n    while i \u003c len(message):\n        a = message[i]\n        if i + 1 == len(message):\n            b = \"X\"\n            i += 1\n        elif message[i] == message[i + 1]:\n            b = \"X\"\n            i += 1\n        else:\n            b = message[i + 1]\n            i += 2\n        pairs.append(a + b)\n    return pairs\n \ndef position(ch):\n    for r in range(5):\n        for c in range(5):\n            if matrix[r][c] == ch:\n                return r, c\n    raise ValueError(\"Character not found in key matrix\")\n \ndef transform(pairs, direction):\n    result = \"\"\n    for pair in pairs:\n        r1, c1 = position(pair[0])\n        r2, c2 = position(pair[1])\n        if r1 == r2:\n            result += matrix[r1][(c1 + direction) % 5]\n            result += matrix[r2][(c2 + direction) % 5]\n        elif c1 == c2:\n            result += matrix[(r1 + direction) % 5][c1]\n            result += matrix[(r2 + direction) % 5][c2]\n        else:\n            result += matrix[r1][c2] + matrix[r2][c1]\n    return result\n \npairs = prepare_text(text)\nciphertext = transform(pairs, 1)\nrecovered = transform([ciphertext[i:i + 2] for i in range(0, len(ciphertext), 2)], -1)\nprint(\"\\nPrepared pairs:\", pairs)\nprint(\"Ciphertext:\", ciphertext)\nprint(\"Decrypted (with filler characters):\", recovered)\nprint(\"Note: Remove padding X characters where appropriate to recover the original wording.\")"</script></div><h2>1.3 Playfair Cipher</h2><h3>Working Principle</h3><p>The plaintext is divided into digraphs. A filler X is inserted to separate repeated letters or complete the final pair; hence the recovered text can include padding.</p><h3>Test Input</h3><p>Key: MONARCHY; Plaintext: INSTRUMENTS</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>key = input(&quot;Enter key: &quot;).upper().replace(&quot;J&quot;, &quot;I&quot;)
+text = input(&quot;Enter plaintext: &quot;).upper().replace(&quot;J&quot;, &quot;I&quot;)
+ 
+# Construct the 5x5 key matrix (I and J share one cell).
+letters = &quot;&quot;
+for ch in key + &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;:
+    if ch.isalpha() and ch != &quot;J&quot; and ch not in letters:
+        letters += ch
+matrix = [letters[i:i + 5] for i in range(0, 25, 5)]
+ 
+print(&quot;\nKey Matrix:&quot;)
+for row in matrix:
+    print(&quot; &quot;.join(row))
+ 
+def prepare_text(message):
+    message = &quot;&quot;.join(ch for ch in message if ch.isalpha()).replace(&quot;J&quot;, &quot;I&quot;)
+    pairs = []
+    i = 0
+    while i &lt; len(message):
+        a = message[i]
+        if i + 1 == len(message):
+            b = &quot;X&quot;
+            i += 1
+        elif message[i] == message[i + 1]:
+            b = &quot;X&quot;
+            i += 1
+        else:
+            b = message[i + 1]
+            i += 2
+        pairs.append(a + b)
+    return pairs
+ 
+def position(ch):
+    for r in range(5):
+        for c in range(5):
+            if matrix[r][c] == ch:
+                return r, c
+    raise ValueError(&quot;Character not found in key matrix&quot;)
+ 
+def transform(pairs, direction):
+    result = &quot;&quot;
+    for pair in pairs:
+        r1, c1 = position(pair[0])
+        r2, c2 = position(pair[1])
+        if r1 == r2:
+            result += matrix[r1][(c1 + direction) % 5]
+            result += matrix[r2][(c2 + direction) % 5]
+        elif c1 == c2:
+            result += matrix[(r1 + direction) % 5][c1]
+            result += matrix[(r2 + direction) % 5][c2]
+        else:
+            result += matrix[r1][c2] + matrix[r2][c1]
+    return result
+ 
+pairs = prepare_text(text)
+ciphertext = transform(pairs, 1)
+recovered = transform([ciphertext[i:i + 2] for i in range(0, len(ciphertext), 2)], -1)
+print(&quot;\nPrepared pairs:&quot;, pairs)
+print(&quot;Ciphertext:&quot;, ciphertext)
+print(&quot;Decrypted (with filler characters):&quot;, recovered)
+print(&quot;Note: Remove padding X characters where appropriate to recover the original wording.&quot;)</pre></div><h3>Output / Results</h3><div class="box out"><pre>Prepared pairs: [&#x27;IN&#x27;, &#x27;ST&#x27;, &#x27;RU&#x27;, &#x27;ME&#x27;, &#x27;NT&#x27;, &#x27;SX&#x27;]
+Ciphertext: GATLMZCLRQXA
+Decrypted (with filler characters): INSTRUMENTSX</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input, apart from the filler X characters added by Playfair.</p></section><section id="t4"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Input</label><textarea rows="4">HELP
+2
+3 3
+2 5</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"import math\n \nMOD = 26\n \ndef determinant(matrix):\n    n = len(matrix)\n    if n == 2:\n        return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]\n    return (matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])\n            - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])\n            + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0]))\n \ndef modular_inverse_matrix(matrix):\n    n = len(matrix)\n    det = determinant(matrix) % MOD\n    if math.gcd(det, MOD) != 1:\n        raise ValueError(\"Key matrix is not invertible modulo 26\")\n    det_inv = pow(det, -1, MOD)\n    if n == 2:\n        adj = [[matrix[1][1], -matrix[0][1]], [-matrix[1][0], matrix[0][0]]]\n    else:\n        cof = []\n        for i in range(3):\n            row = []\n            for j in range(3):\n                minor = [[matrix[r][c] for c in range(3) if c != j]\n                         for r in range(3) if r != i]\n                row.append(((-1) ** (i + j)) * determinant(minor))\n            cof.append(row)\n        adj = [list(row) for row in zip(*cof)]\n    return [[(det_inv * adj[i][j]) % MOD for j in range(n)] for i in range(n)]\n \ndef transform(message, matrix):\n    n = len(matrix)\n    message += \"X\" * ((-len(message)) % n)\n    result = \"\"\n    for start in range(0, len(message), n):\n        block = [ord(ch) - 65 for ch in message[start:start + n]]\n        for row in matrix:\n            value = sum(row[col] * block[col] for col in range(n)) % MOD\n            result += chr(value + 65)\n    return result\n \ntext = input(\"Enter plaintext: \").upper().replace(\" \", \"\")\nif not text.isalpha():\n    raise ValueError(\"Enter alphabetic plaintext only.\")\nn = int(input(\"Enter matrix size (2 or 3): \"))\nif n not in (2, 3):\n    raise ValueError(\"Matrix size must be 2 or 3.\")\n \nwhile True:\n    print(\"Enter key matrix (one row per line):\")\n    key = [list(map(int, input().split())) for _ in range(n)]\n    if any(len(row) != n for row in key):\n        print(\"Each row must contain\", n, \"integers. Try again.\\n\")\n        continue\n    try:\n        inverse_key = modular_inverse_matrix(key)\n        print(\"Valid key matrix.\")\n        break\n    except ValueError:\n        print(\"Invalid key matrix. Its inverse does not exist modulo 26. Try again.\\n\")\n \nciphertext = transform(text, key)\ndecrypted = transform(ciphertext, inverse_key)\nprint(\"Ciphertext:\", ciphertext)\nprint(\"Decrypted (including any padding X):\", decrypted)"</script></div><h2>1.4 Hill Cipher</h2><h3>Working Principle</h3><p>The determinant of the selected key matrix is invertible modulo 26, so the inverse key matrix exists and decryption is possible.</p><h3>Test Input</h3><p>Plaintext: HELP; Key matrix: [[3, 3], [2, 5]]</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>import math
+ 
+MOD = 26
+ 
+def determinant(matrix):
+    n = len(matrix)
+    if n == 2:
+        return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+    return (matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
+            - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
+            + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0]))
+ 
+def modular_inverse_matrix(matrix):
+    n = len(matrix)
+    det = determinant(matrix) % MOD
+    if math.gcd(det, MOD) != 1:
+        raise ValueError(&quot;Key matrix is not invertible modulo 26&quot;)
+    det_inv = pow(det, -1, MOD)
+    if n == 2:
+        adj = [[matrix[1][1], -matrix[0][1]], [-matrix[1][0], matrix[0][0]]]
+    else:
+        cof = []
+        for i in range(3):
+            row = []
+            for j in range(3):
+                minor = [[matrix[r][c] for c in range(3) if c != j]
+                         for r in range(3) if r != i]
+                row.append(((-1) ** (i + j)) * determinant(minor))
+            cof.append(row)
+        adj = [list(row) for row in zip(*cof)]
+    return [[(det_inv * adj[i][j]) % MOD for j in range(n)] for i in range(n)]
+ 
+def transform(message, matrix):
+    n = len(matrix)
+    message += &quot;X&quot; * ((-len(message)) % n)
+    result = &quot;&quot;
+    for start in range(0, len(message), n):
+        block = [ord(ch) - 65 for ch in message[start:start + n]]
+        for row in matrix:
+            value = sum(row[col] * block[col] for col in range(n)) % MOD
+            result += chr(value + 65)
+    return result
+ 
+text = input(&quot;Enter plaintext: &quot;).upper().replace(&quot; &quot;, &quot;&quot;)
+if not text.isalpha():
+    raise ValueError(&quot;Enter alphabetic plaintext only.&quot;)
+n = int(input(&quot;Enter matrix size (2 or 3): &quot;))
+if n not in (2, 3):
+    raise ValueError(&quot;Matrix size must be 2 or 3.&quot;)
+ 
+while True:
+    print(&quot;Enter key matrix (one row per line):&quot;)
+    key = [list(map(int, input().split())) for _ in range(n)]
+    if any(len(row) != n for row in key):
+        print(&quot;Each row must contain&quot;, n, &quot;integers. Try again.\n&quot;)
+        continue
+    try:
+        inverse_key = modular_inverse_matrix(key)
+        print(&quot;Valid key matrix.&quot;)
+        break
+    except ValueError:
+        print(&quot;Invalid key matrix. Its inverse does not exist modulo 26. Try again.\n&quot;)
+ 
+ciphertext = transform(text, key)
+decrypted = transform(ciphertext, inverse_key)
+print(&quot;Ciphertext:&quot;, ciphertext)
+print(&quot;Decrypted (including any padding X):&quot;, decrypted)</pre></div><h3>Output / Results</h3><div class="box out"><pre>Valid key matrix.
+Ciphertext: HIAT
+Decrypted (including any padding X): HELP</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t5"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Sample input</label><select><option value="1 2 3 4
+1 2 3 4
+2">Numbers</option><option value="HI
+KY
+2">Characters</option></select><label>Input</label><textarea rows="3">1 2 3 4
+1 2 3 4
+2</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"\"\"\"\nMini AES with encryption AND decryption (with full working shown)\n==================================================================\nInputs (typed by the user):\n    plaintext : 4 values, each 0 to F (0-15)\n    key       : 4 values, each 0 to F (0-15)\n    rounds    : number of rounds\n \nEach ENCRYPTION round has 4 steps:\n    1. SubBytes    - replace each value using the 4x4 S-box\n    2. ShiftRows   - first value stays, the last 3 values rotate left\n    3. MixColumns  - each value = XOR of itself and the next two values\n    4. AddRoundKey - XOR each value with the key\n \nDECRYPTION undoes the rounds in reverse order:\n    1. AddRoundKey     - XOR with the key again\n    2. Inv MixColumns  - undo MixColumns\n    3. Inv ShiftRows   - undo ShiftRows\n    4. Inv SubBytes    - undo SubBytes with the inverse S-box\n \nFor every step the program prints the RULE, the WORKING for each value (with\nbinary where useful) and the RESULT, so you can follow what is happening.\n \nNOTE: the prototype's MixColumns (s0^s1, s1^s2, s2^s3, s3^s0) can not be reversed\n(its four outputs always XOR to 0, so information is lost). An invertible XOR mix\nis used instead, which is what makes decryption possible.\n\"\"\"\n \n# ==================================================================\n# S-BOX\n# ==================================================================\n \n# 4x4 S-box stored as a list of 16 values (index = 4 * row + column).\n# Every value 0..15 appears exactly once, so an inverse table exists.\nSBOX = [6, 4, 12, 5,\n        0, 7, 2, 14,\n        1, 15, 3, 13,\n        8, 10, 9, 11]\n \n# Inverse S-box: if SBOX[i] = v, then INV_SBOX[v] = i.\nINV_SBOX = [0] * 16\nfor i, v in enumerate(SBOX):\n    INV_SBOX[v] = i\n \n \n# ==================================================================\n# SMALL HELPERS FOR PRINTING\n# ==================================================================\n \ndef b4(v):\n    \"\"\"4-bit binary text, e.g. 5 -> '0101'.\"\"\"\n    return f\"{v:04b}\"\n \n \ndef fmt(s):\n    \"\"\"Format a state as hex digits, e.g. [11, 13, 10, 0] -> 'B D A 0'.\"\"\"\n    return \" \".join(f\"{v:X}\" for v in s)\n \n \n# ==================================================================\n# THE FOUR STEPS AND THEIR INVERSES (each one prints its working)\n# ==================================================================\n \ndef sub_bytes(s):\n    \"\"\"Replace each value using the S-box matrix:\n    top 2 bits = row, bottom 2 bits = column, new value = S-box[row][column].\"\"\"\n    print(\"    Rule: value -> 4-bit binary -> top 2 bits = row, bottom 2 bits = column\"\n          \" -> S-box[row][column]\")\n    out = []\n    for i, v in enumerate(s, 1):\n        r, c = v >> 2, v & 0b11               # row and column from the bits\n        o = SBOX[v]                           # same as matrix[r][c] since index = 4r + c\n        print(f\"      value {i}: {v:X} ({b4(v)}) -> row {r}, col {c}\"\n              f\" -> S-box[{r}][{c}] = {o:X} ({b4(o)})\")\n        out.append(o)\n    return out\n \n \ndef inv_sub_bytes(s):\n    \"\"\"Undo SubBytes: find the value inside the S-box; its position is the original.\"\"\"\n    print(\"    Rule: find the value inside the S-box; its position (4*row + col) is the\"\n          \" original value\")\n    out = []\n    for i, v in enumerate(s, 1):\n        idx = INV_SBOX[v]                     # position where the S-box holds v\n        r, c = idx >> 2, idx & 0b11\n        print(f\"      value {i}: {v:X} ({b4(v)}) is at row {r}, col {c} of the S-box\"\n              f\" -> original = {idx:X} ({b4(idx)})\")\n        out.append(idx)\n    return out\n \n \ndef shift_rows(s):\n    \"\"\"First value stays; the last three rotate left.\n    [v1, v2, v3, v4] -> [v1, v3, v4, v2]\"\"\"\n    print(\"    Rule: value 1 stays; values 2, 3, 4 rotate left\"\n          \" (position 2 \u003c- value 3, position 3 \u003c- value 4, position 4 \u003c- value 2)\")\n    out = [s[0], s[2], s[3], s[1]]\n    print(f\"      position 1: keeps value 1        = {out[0]:X}\")\n    print(f\"      position 2: takes old value 3    = {out[1]:X}\")\n    print(f\"      position 3: takes old value 4    = {out[2]:X}\")\n    print(f\"      position 4: takes old value 2    = {out[3]:X}\")\n    return out\n \n \ndef inv_shift_rows(s):\n    \"\"\"Undo ShiftRows: rotate the last three values right.\n    [a, b, c, d] -> [a, d, b, c]\"\"\"\n    print(\"    Rule: value 1 stays; values 2, 3, 4 rotate right\"\n          \" (position 2 \u003c- value 4, position 3 \u003c- value 2, position 4 \u003c- value 3)\")\n    out = [s[0], s[3], s[1], s[2]]\n    print(f\"      position 1: keeps value 1        = {out[0]:X}\")\n    print(f\"      position 2: takes old value 4    = {out[1]:X}\")\n    print(f\"      position 3: takes old value 2    = {out[2]:X}\")\n    print(f\"      position 4: takes old value 3    = {out[3]:X}\")\n    return out\n \n \ndef mix_columns(s):\n    \"\"\"Each new value = XOR of itself and the next two values (wrapping around).\n    Every value affects three outputs (good diffusion) and the mix is reversible.\"\"\"\n    print(\"    Rule: new value i = value i XOR next value XOR the one after (wraps around)\")\n    out = []\n    for i in range(4):\n        a, b, c = i, (i + 1) % 4, (i + 2) % 4         # positions used (0-based)\n        o = s[a] ^ s[b] ^ s[c]\n        print(f\"      new{i + 1} = v{a + 1} ^ v{b + 1} ^ v{c + 1}\"\n              f\" = {s[a]:X} ^ {s[b]:X} ^ {s[c]:X}\"\n              f\"  ({b4(s[a])} ^ {b4(s[b])} ^ {b4(s[c])})\"\n              f\" = {o:X} ({b4(o)})\")\n        out.append(o)\n    return out\n \n \ndef inv_mix_columns(n):\n    \"\"\"Undo MixColumns: original value i = n_i XOR n_(i+2) XOR n_(i+3).\"\"\"\n    print(\"    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)\")\n    out = []\n    for i in range(4):\n        a, b, c = i, (i + 2) % 4, (i + 3) % 4\n        o = n[a] ^ n[b] ^ n[c]\n        print(f\"      old{i + 1} = m{a + 1} ^ m{b + 1} ^ m{c + 1}\"\n              f\" = {n[a]:X} ^ {n[b]:X} ^ {n[c]:X}\"\n              f\"  ({b4(n[a])} ^ {b4(n[b])} ^ {b4(n[c])})\"\n              f\" = {o:X} ({b4(o)})\")\n        out.append(o)\n    return out\n \n \ndef add_round_key(s, key):\n    \"\"\"XOR every value with the matching key value.\n    XOR is its own inverse, so this same function is used in decryption.\"\"\"\n    print(\"    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)\")\n    out = []\n    for i, (v, k) in enumerate(zip(s, key), 1):\n        o = v ^ k\n        print(f\"      v{i} ^ key{i} = {v:X} ^ {k:X}  ({b4(v)} ^ {b4(k)}) = {o:X} ({b4(o)})\")\n        out.append(o)\n    return out\n \n \n# ==================================================================\n# INPUT HELPERS\n# ==================================================================\n \ndef read_values(name):\n    \"\"\"Read 4 hex digits (0-F). Keeps asking until valid.\n    Checks: exactly 4 values, valid hex, each value \u003c= 15.\"\"\"\n    while True:\n        entry = input(f\"Enter {name} - 2 characters, or 4 hex values each 0 to F: \").strip()\n        parts = entry.split()\n        if len(parts) == 1 and len(entry) == 2 and entry.isascii():   # text input\n            parts = [h for ch in entry for h in f\"{ord(ch):02X}\"]     # ASCII code -> 2 hex digits\n            print(f\"Text '{entry}' -> ASCII in hex -> values: {' '.join(parts)}\")\n        if len(parts) != 4:\n            print(\"Please enter exactly 4 values.\")\n            continue\n        try:\n            vals = [int(p, 16) for p in parts]\n        except ValueError:\n            print(\"Invalid hex value, use digits 0-9 and A-F only.\")\n            continue\n        too_big = [p for p, v in zip(parts, vals) if v > 15]\n        if too_big:\n            print(f\"Value(s) {', '.join(too_big)} are greater than 15 (F). \"\n                  f\"Each input must be between 0 and F.\")\n            continue\n        return vals\n \n \ndef read_rounds():\n    \"\"\"Read the number of rounds (a whole number, at least 1).\"\"\"\n    while True:\n        text = input(\"Enter number of rounds (e.g. 4): \").strip()\n        if text.isdigit() and int(text) >= 1:\n            return int(text)\n        print(\"Please enter a whole number of 1 or more.\")\n \n \n# ==================================================================\n# ENCRYPTION AND DECRYPTION\n# ==================================================================\n \ndef run_step(title, func, state, *args):\n    \"\"\"Print the step name and its input, run it (it prints its own working),\n    then print the output of the step.\"\"\"\n    print(f\"\\n  [{title}]  input: {fmt(state)}\")\n    out = func(state, *args)\n    print(f\"    Output: {fmt(out)}\")\n    return out\n \n \ndef encrypt(state, key, rounds):\n    \"\"\"Run all encryption rounds, showing every step.\"\"\"\n    for r in range(1, rounds + 1):\n        print(f\"\\n---------- Round {r} ----------\")\n        state = run_step(\"SubBytes\", sub_bytes, state)\n        state = run_step(\"ShiftRows\", shift_rows, state)\n        state = run_step(\"MixColumns\", mix_columns, state)\n        state = run_step(\"AddRoundKey\", add_round_key, state, key)\n        print(f\"\\n  >> End of round {r}: {fmt(state)}\")\n    return state\n \n \ndef decrypt(state, key, rounds):\n    \"\"\"Undo the rounds in REVERSE order (last round first), and inside each\n    round undo the steps in reverse order too.\"\"\"\n    for r in range(rounds, 0, -1):\n        print(f\"\\n---------- Undoing round {r} ----------\")\n        state = run_step(\"AddRoundKey\", add_round_key, state, key)\n        state = run_step(\"Inv MixColumns\", inv_mix_columns, state)\n        state = run_step(\"Inv ShiftRows\", inv_shift_rows, state)\n        state = run_step(\"Inv SubBytes\", inv_sub_bytes, state)\n        print(f\"\\n  >> After undoing round {r}: {fmt(state)}\")\n    return state\n \n \n# ==================================================================\n# MAIN PROGRAM\n# ==================================================================\n \nprint(\"Mini AES\")\nprint(\"--------\")\n \n# Show the S-box as a 4x4 matrix so the lookups below can be checked by hand.\nprint(\"4x4 S-box (row = top 2 bits, column = bottom 2 bits):\")\nfor r in range(4):\n    print(\"   \", \" \".join(f\"{SBOX[4 * r + c]:2d}\" for c in range(4)))\nprint()\n \nplaintext = read_values(\"plaintext\")\nkey = read_values(\"key\")\nrounds = read_rounds()\n \nprint(\"\\n===== ENCRYPTION =====\")\nprint(f\"Plaintext: {fmt(plaintext)}\")\nprint(f\"Key      : {fmt(key)}\")\nciphertext = encrypt(plaintext, key, rounds)\nprint(f\"\\nCiphertext: {fmt(ciphertext)}\")\n \nprint(\"\\n===== DECRYPTION =====\")\nprint(f\"Ciphertext: {fmt(ciphertext)}\")\ndecrypted = decrypt(ciphertext, key, rounds)\nprint(f\"\\nDecrypted : {fmt(decrypted)}\")\nprint(\"Decryption correct:\", decrypted == plaintext)   # must be True\ncodes = [16 * decrypted[0] + decrypted[1], 16 * decrypted[2] + decrypted[3]]\nif all(32 \u003c= c \u003c 127 for c in codes):                  # printable characters only\n    print(\"Decrypted as text:\", \"\".join(map(chr, codes)))"</script></div><h2>1.5 Mini AES</h2><h3>Working Principle</h3><p>This program uses a 4-bit S-box and a custom reversible XOR mixing operation on a four-value state. It is an instructional Mini AES-style construction and must not be confused with standardized AES-128/192/256.</p><h3>Test Input</h3><p>Plaintext nibbles: 1 2 3 4; Key nibbles: 1 2 3 4; Rounds: 2</p><p>Character input: Plaintext: HI (values 4 8 4 9); Key: KY (values 4 B 5 9); Rounds: 2. Each character is replaced by its ASCII code written as two hex digits: H = 48, I = 49, K = 4B, Y = 59.</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>&quot;&quot;&quot;
+Mini AES with encryption AND decryption (with full working shown)
+==================================================================
+Inputs (typed by the user):
+    plaintext : 4 values, each 0 to F (0-15)
+    key       : 4 values, each 0 to F (0-15)
+    rounds    : number of rounds
+ 
+Each ENCRYPTION round has 4 steps:
+    1. SubBytes    - replace each value using the 4x4 S-box
+    2. ShiftRows   - first value stays, the last 3 values rotate left
+    3. MixColumns  - each value = XOR of itself and the next two values
+    4. AddRoundKey - XOR each value with the key
+ 
+DECRYPTION undoes the rounds in reverse order:
+    1. AddRoundKey     - XOR with the key again
+    2. Inv MixColumns  - undo MixColumns
+    3. Inv ShiftRows   - undo ShiftRows
+    4. Inv SubBytes    - undo SubBytes with the inverse S-box
+ 
+For every step the program prints the RULE, the WORKING for each value (with
+binary where useful) and the RESULT, so you can follow what is happening.
+ 
+NOTE: the prototype&#x27;s MixColumns (s0^s1, s1^s2, s2^s3, s3^s0) can not be reversed
+(its four outputs always XOR to 0, so information is lost). An invertible XOR mix
+is used instead, which is what makes decryption possible.
+&quot;&quot;&quot;
+ 
+# ==================================================================
+# S-BOX
+# ==================================================================
+ 
+# 4x4 S-box stored as a list of 16 values (index = 4 * row + column).
+# Every value 0..15 appears exactly once, so an inverse table exists.
+SBOX = [6, 4, 12, 5,
+        0, 7, 2, 14,
+        1, 15, 3, 13,
+        8, 10, 9, 11]
+ 
+# Inverse S-box: if SBOX[i] = v, then INV_SBOX[v] = i.
+INV_SBOX = [0] * 16
+for i, v in enumerate(SBOX):
+    INV_SBOX[v] = i
+ 
+ 
+# ==================================================================
+# SMALL HELPERS FOR PRINTING
+# ==================================================================
+ 
+def b4(v):
+    &quot;&quot;&quot;4-bit binary text, e.g. 5 -&gt; &#x27;0101&#x27;.&quot;&quot;&quot;
+    return f&quot;{v:04b}&quot;
+ 
+ 
+def fmt(s):
+    &quot;&quot;&quot;Format a state as hex digits, e.g. [11, 13, 10, 0] -&gt; &#x27;B D A 0&#x27;.&quot;&quot;&quot;
+    return &quot; &quot;.join(f&quot;{v:X}&quot; for v in s)
+ 
+ 
+# ==================================================================
+# THE FOUR STEPS AND THEIR INVERSES (each one prints its working)
+# ==================================================================
+ 
+def sub_bytes(s):
+    &quot;&quot;&quot;Replace each value using the S-box matrix:
+    top 2 bits = row, bottom 2 bits = column, new value = S-box[row][column].&quot;&quot;&quot;
+    print(&quot;    Rule: value -&gt; 4-bit binary -&gt; top 2 bits = row, bottom 2 bits = column&quot;
+          &quot; -&gt; S-box[row][column]&quot;)
+    out = []
+    for i, v in enumerate(s, 1):
+        r, c = v &gt;&gt; 2, v &amp; 0b11               # row and column from the bits
+        o = SBOX[v]                           # same as matrix[r][c] since index = 4r + c
+        print(f&quot;      value {i}: {v:X} ({b4(v)}) -&gt; row {r}, col {c}&quot;
+              f&quot; -&gt; S-box[{r}][{c}] = {o:X} ({b4(o)})&quot;)
+        out.append(o)
+    return out
+ 
+ 
+def inv_sub_bytes(s):
+    &quot;&quot;&quot;Undo SubBytes: find the value inside the S-box; its position is the original.&quot;&quot;&quot;
+    print(&quot;    Rule: find the value inside the S-box; its position (4*row + col) is the&quot;
+          &quot; original value&quot;)
+    out = []
+    for i, v in enumerate(s, 1):
+        idx = INV_SBOX[v]                     # position where the S-box holds v
+        r, c = idx &gt;&gt; 2, idx &amp; 0b11
+        print(f&quot;      value {i}: {v:X} ({b4(v)}) is at row {r}, col {c} of the S-box&quot;
+              f&quot; -&gt; original = {idx:X} ({b4(idx)})&quot;)
+        out.append(idx)
+    return out
+ 
+ 
+def shift_rows(s):
+    &quot;&quot;&quot;First value stays; the last three rotate left.
+    [v1, v2, v3, v4] -&gt; [v1, v3, v4, v2]&quot;&quot;&quot;
+    print(&quot;    Rule: value 1 stays; values 2, 3, 4 rotate left&quot;
+          &quot; (position 2 &lt;- value 3, position 3 &lt;- value 4, position 4 &lt;- value 2)&quot;)
+    out = [s[0], s[2], s[3], s[1]]
+    print(f&quot;      position 1: keeps value 1        = {out[0]:X}&quot;)
+    print(f&quot;      position 2: takes old value 3    = {out[1]:X}&quot;)
+    print(f&quot;      position 3: takes old value 4    = {out[2]:X}&quot;)
+    print(f&quot;      position 4: takes old value 2    = {out[3]:X}&quot;)
+    return out
+ 
+ 
+def inv_shift_rows(s):
+    &quot;&quot;&quot;Undo ShiftRows: rotate the last three values right.
+    [a, b, c, d] -&gt; [a, d, b, c]&quot;&quot;&quot;
+    print(&quot;    Rule: value 1 stays; values 2, 3, 4 rotate right&quot;
+          &quot; (position 2 &lt;- value 4, position 3 &lt;- value 2, position 4 &lt;- value 3)&quot;)
+    out = [s[0], s[3], s[1], s[2]]
+    print(f&quot;      position 1: keeps value 1        = {out[0]:X}&quot;)
+    print(f&quot;      position 2: takes old value 4    = {out[1]:X}&quot;)
+    print(f&quot;      position 3: takes old value 2    = {out[2]:X}&quot;)
+    print(f&quot;      position 4: takes old value 3    = {out[3]:X}&quot;)
+    return out
+ 
+ 
+def mix_columns(s):
+    &quot;&quot;&quot;Each new value = XOR of itself and the next two values (wrapping around).
+    Every value affects three outputs (good diffusion) and the mix is reversible.&quot;&quot;&quot;
+    print(&quot;    Rule: new value i = value i XOR next value XOR the one after (wraps around)&quot;)
+    out = []
+    for i in range(4):
+        a, b, c = i, (i + 1) % 4, (i + 2) % 4         # positions used (0-based)
+        o = s[a] ^ s[b] ^ s[c]
+        print(f&quot;      new{i + 1} = v{a + 1} ^ v{b + 1} ^ v{c + 1}&quot;
+              f&quot; = {s[a]:X} ^ {s[b]:X} ^ {s[c]:X}&quot;
+              f&quot;  ({b4(s[a])} ^ {b4(s[b])} ^ {b4(s[c])})&quot;
+              f&quot; = {o:X} ({b4(o)})&quot;)
+        out.append(o)
+    return out
+ 
+ 
+def inv_mix_columns(n):
+    &quot;&quot;&quot;Undo MixColumns: original value i = n_i XOR n_(i+2) XOR n_(i+3).&quot;&quot;&quot;
+    print(&quot;    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)&quot;)
+    out = []
+    for i in range(4):
+        a, b, c = i, (i + 2) % 4, (i + 3) % 4
+        o = n[a] ^ n[b] ^ n[c]
+        print(f&quot;      old{i + 1} = m{a + 1} ^ m{b + 1} ^ m{c + 1}&quot;
+              f&quot; = {n[a]:X} ^ {n[b]:X} ^ {n[c]:X}&quot;
+              f&quot;  ({b4(n[a])} ^ {b4(n[b])} ^ {b4(n[c])})&quot;
+              f&quot; = {o:X} ({b4(o)})&quot;)
+        out.append(o)
+    return out
+ 
+ 
+def add_round_key(s, key):
+    &quot;&quot;&quot;XOR every value with the matching key value.
+    XOR is its own inverse, so this same function is used in decryption.&quot;&quot;&quot;
+    print(&quot;    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)&quot;)
+    out = []
+    for i, (v, k) in enumerate(zip(s, key), 1):
+        o = v ^ k
+        print(f&quot;      v{i} ^ key{i} = {v:X} ^ {k:X}  ({b4(v)} ^ {b4(k)}) = {o:X} ({b4(o)})&quot;)
+        out.append(o)
+    return out
+ 
+ 
+# ==================================================================
+# INPUT HELPERS
+# ==================================================================
+ 
+def read_values(name):
+    &quot;&quot;&quot;Read 4 hex digits (0-F). Keeps asking until valid.
+    Checks: exactly 4 values, valid hex, each value &lt;= 15.&quot;&quot;&quot;
+    while True:
+        entry = input(f&quot;Enter {name} - 2 characters, or 4 hex values each 0 to F: &quot;).strip()
+        parts = entry.split()
+        if len(parts) == 1 and len(entry) == 2 and entry.isascii():   # text input
+            parts = [h for ch in entry for h in f&quot;{ord(ch):02X}&quot;]     # ASCII code -&gt; 2 hex digits
+            print(f&quot;Text &#x27;{entry}&#x27; -&gt; ASCII in hex -&gt; values: {&#x27; &#x27;.join(parts)}&quot;)
+        if len(parts) != 4:
+            print(&quot;Please enter exactly 4 values.&quot;)
+            continue
+        try:
+            vals = [int(p, 16) for p in parts]
+        except ValueError:
+            print(&quot;Invalid hex value, use digits 0-9 and A-F only.&quot;)
+            continue
+        too_big = [p for p, v in zip(parts, vals) if v &gt; 15]
+        if too_big:
+            print(f&quot;Value(s) {&#x27;, &#x27;.join(too_big)} are greater than 15 (F). &quot;
+                  f&quot;Each input must be between 0 and F.&quot;)
+            continue
+        return vals
+ 
+ 
+def read_rounds():
+    &quot;&quot;&quot;Read the number of rounds (a whole number, at least 1).&quot;&quot;&quot;
+    while True:
+        text = input(&quot;Enter number of rounds (e.g. 4): &quot;).strip()
+        if text.isdigit() and int(text) &gt;= 1:
+            return int(text)
+        print(&quot;Please enter a whole number of 1 or more.&quot;)
+ 
+ 
+# ==================================================================
+# ENCRYPTION AND DECRYPTION
+# ==================================================================
+ 
+def run_step(title, func, state, *args):
+    &quot;&quot;&quot;Print the step name and its input, run it (it prints its own working),
+    then print the output of the step.&quot;&quot;&quot;
+    print(f&quot;\n  [{title}]  input: {fmt(state)}&quot;)
+    out = func(state, *args)
+    print(f&quot;    Output: {fmt(out)}&quot;)
+    return out
+ 
+ 
+def encrypt(state, key, rounds):
+    &quot;&quot;&quot;Run all encryption rounds, showing every step.&quot;&quot;&quot;
+    for r in range(1, rounds + 1):
+        print(f&quot;\n---------- Round {r} ----------&quot;)
+        state = run_step(&quot;SubBytes&quot;, sub_bytes, state)
+        state = run_step(&quot;ShiftRows&quot;, shift_rows, state)
+        state = run_step(&quot;MixColumns&quot;, mix_columns, state)
+        state = run_step(&quot;AddRoundKey&quot;, add_round_key, state, key)
+        print(f&quot;\n  &gt;&gt; End of round {r}: {fmt(state)}&quot;)
+    return state
+ 
+ 
+def decrypt(state, key, rounds):
+    &quot;&quot;&quot;Undo the rounds in REVERSE order (last round first), and inside each
+    round undo the steps in reverse order too.&quot;&quot;&quot;
+    for r in range(rounds, 0, -1):
+        print(f&quot;\n---------- Undoing round {r} ----------&quot;)
+        state = run_step(&quot;AddRoundKey&quot;, add_round_key, state, key)
+        state = run_step(&quot;Inv MixColumns&quot;, inv_mix_columns, state)
+        state = run_step(&quot;Inv ShiftRows&quot;, inv_shift_rows, state)
+        state = run_step(&quot;Inv SubBytes&quot;, inv_sub_bytes, state)
+        print(f&quot;\n  &gt;&gt; After undoing round {r}: {fmt(state)}&quot;)
+    return state
+ 
+ 
+# ==================================================================
+# MAIN PROGRAM
+# ==================================================================
+ 
+print(&quot;Mini AES&quot;)
+print(&quot;--------&quot;)
+ 
+# Show the S-box as a 4x4 matrix so the lookups below can be checked by hand.
+print(&quot;4x4 S-box (row = top 2 bits, column = bottom 2 bits):&quot;)
+for r in range(4):
+    print(&quot;   &quot;, &quot; &quot;.join(f&quot;{SBOX[4 * r + c]:2d}&quot; for c in range(4)))
+print()
+ 
+plaintext = read_values(&quot;plaintext&quot;)
+key = read_values(&quot;key&quot;)
+rounds = read_rounds()
+ 
+print(&quot;\n===== ENCRYPTION =====&quot;)
+print(f&quot;Plaintext: {fmt(plaintext)}&quot;)
+print(f&quot;Key      : {fmt(key)}&quot;)
+ciphertext = encrypt(plaintext, key, rounds)
+print(f&quot;\nCiphertext: {fmt(ciphertext)}&quot;)
+ 
+print(&quot;\n===== DECRYPTION =====&quot;)
+print(f&quot;Ciphertext: {fmt(ciphertext)}&quot;)
+decrypted = decrypt(ciphertext, key, rounds)
+print(f&quot;\nDecrypted : {fmt(decrypted)}&quot;)
+print(&quot;Decryption correct:&quot;, decrypted == plaintext)   # must be True
+codes = [16 * decrypted[0] + decrypted[1], 16 * decrypted[2] + decrypted[3]]
+if all(32 &lt;= c &lt; 127 for c in codes):                  # printable characters only
+    print(&quot;Decrypted as text:&quot;, &quot;&quot;.join(map(chr, codes)))</pre></div><h3>Output / Results</h3><p><b>Run 1: Numeric (hex) input</b></p><div class="box out"><pre>Mini AES
+--------
+4x4 S-box (row = top 2 bits, column = bottom 2 bits):
+     6  4 12  5
+     0  7  2 14
+     1 15  3 13
+     8 10  9 11
+
+Enter plaintext - 2 characters, or 4 hex values each 0 to F: 1 2 3 4
+Enter key - 2 characters, or 4 hex values each 0 to F: 1 2 3 4
+Enter number of rounds (e.g. 4): 2
+
+===== ENCRYPTION =====
+Plaintext: 1 2 3 4
+Key      : 1 2 3 4
+
+---------- Round 1 ----------
+
+  [SubBytes]  input: 1 2 3 4
+    Rule: value -&gt; 4-bit binary -&gt; top 2 bits = row, bottom 2 bits = column -&gt; S-box[row][column]
+      value 1: 1 (0001) -&gt; row 0, col 1 -&gt; S-box[0][1] = 4 (0100)
+      value 2: 2 (0010) -&gt; row 0, col 2 -&gt; S-box[0][2] = C (1100)
+      value 3: 3 (0011) -&gt; row 0, col 3 -&gt; S-box[0][3] = 5 (0101)
+      value 4: 4 (0100) -&gt; row 1, col 0 -&gt; S-box[1][0] = 0 (0000)
+    Output: 4 C 5 0
+
+  [ShiftRows]  input: 4 C 5 0
+    Rule: value 1 stays; values 2, 3, 4 rotate left (position 2 &lt;- value 3, position 3 &lt;- value 4, position 4 &lt;- value 2)
+      position 1: keeps value 1        = 4
+      position 2: takes old value 3    = 5
+      position 3: takes old value 4    = 0
+      position 4: takes old value 2    = C
+    Output: 4 5 0 C
+
+  [MixColumns]  input: 4 5 0 C
+    Rule: new value i = value i XOR next value XOR the one after (wraps around)
+      new1 = v1 ^ v2 ^ v3 = 4 ^ 5 ^ 0  (0100 ^ 0101 ^ 0000) = 1 (0001)
+      new2 = v2 ^ v3 ^ v4 = 5 ^ 0 ^ C  (0101 ^ 0000 ^ 1100) = 9 (1001)
+      new3 = v3 ^ v4 ^ v1 = 0 ^ C ^ 4  (0000 ^ 1100 ^ 0100) = 8 (1000)
+      new4 = v4 ^ v1 ^ v2 = C ^ 4 ^ 5  (1100 ^ 0100 ^ 0101) = D (1101)
+    Output: 1 9 8 D
+
+  [AddRoundKey]  input: 1 9 8 D
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 1 ^ 1  (0001 ^ 0001) = 0 (0000)
+      v2 ^ key2 = 9 ^ 2  (1001 ^ 0010) = B (1011)
+      v3 ^ key3 = 8 ^ 3  (1000 ^ 0011) = B (1011)
+      v4 ^ key4 = D ^ 4  (1101 ^ 0100) = 9 (1001)
+    Output: 0 B B 9
+
+  &gt;&gt; End of round 1: 0 B B 9
+
+---------- Round 2 ----------
+
+  [SubBytes]  input: 0 B B 9
+    Rule: value -&gt; 4-bit binary -&gt; top 2 bits = row, bottom 2 bits = column -&gt; S-box[row][column]
+      value 1: 0 (0000) -&gt; row 0, col 0 -&gt; S-box[0][0] = 6 (0110)
+      value 2: B (1011) -&gt; row 2, col 3 -&gt; S-box[2][3] = D (1101)
+      value 3: B (1011) -&gt; row 2, col 3 -&gt; S-box[2][3] = D (1101)
+      value 4: 9 (1001) -&gt; row 2, col 1 -&gt; S-box[2][1] = F (1111)
+    Output: 6 D D F
+
+  [ShiftRows]  input: 6 D D F
+    Rule: value 1 stays; values 2, 3, 4 rotate left (position 2 &lt;- value 3, position 3 &lt;- value 4, position 4 &lt;- value 2)
+      position 1: keeps value 1        = 6
+      position 2: takes old value 3    = D
+      position 3: takes old value 4    = F
+      position 4: takes old value 2    = D
+    Output: 6 D F D
+
+  [MixColumns]  input: 6 D F D
+    Rule: new value i = value i XOR next value XOR the one after (wraps around)
+      new1 = v1 ^ v2 ^ v3 = 6 ^ D ^ F  (0110 ^ 1101 ^ 1111) = 4 (0100)
+      new2 = v2 ^ v3 ^ v4 = D ^ F ^ D  (1101 ^ 1111 ^ 1101) = F (1111)
+      new3 = v3 ^ v4 ^ v1 = F ^ D ^ 6  (1111 ^ 1101 ^ 0110) = 4 (0100)
+      new4 = v4 ^ v1 ^ v2 = D ^ 6 ^ D  (1101 ^ 0110 ^ 1101) = 6 (0110)
+    Output: 4 F 4 6
+
+  [AddRoundKey]  input: 4 F 4 6
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 4 ^ 1  (0100 ^ 0001) = 5 (0101)
+      v2 ^ key2 = F ^ 2  (1111 ^ 0010) = D (1101)
+      v3 ^ key3 = 4 ^ 3  (0100 ^ 0011) = 7 (0111)
+      v4 ^ key4 = 6 ^ 4  (0110 ^ 0100) = 2 (0010)
+    Output: 5 D 7 2
+
+  &gt;&gt; End of round 2: 5 D 7 2
+
+Ciphertext: 5 D 7 2
+
+===== DECRYPTION =====
+Ciphertext: 5 D 7 2
+
+---------- Undoing round 2 ----------
+
+  [AddRoundKey]  input: 5 D 7 2
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 5 ^ 1  (0101 ^ 0001) = 4 (0100)
+      v2 ^ key2 = D ^ 2  (1101 ^ 0010) = F (1111)
+      v3 ^ key3 = 7 ^ 3  (0111 ^ 0011) = 4 (0100)
+      v4 ^ key4 = 2 ^ 4  (0010 ^ 0100) = 6 (0110)
+    Output: 4 F 4 6
+
+  [Inv MixColumns]  input: 4 F 4 6
+    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)
+      old1 = m1 ^ m3 ^ m4 = 4 ^ 4 ^ 6  (0100 ^ 0100 ^ 0110) = 6 (0110)
+      old2 = m2 ^ m4 ^ m1 = F ^ 6 ^ 4  (1111 ^ 0110 ^ 0100) = D (1101)
+      old3 = m3 ^ m1 ^ m2 = 4 ^ 4 ^ F  (0100 ^ 0100 ^ 1111) = F (1111)
+      old4 = m4 ^ m2 ^ m3 = 6 ^ F ^ 4  (0110 ^ 1111 ^ 0100) = D (1101)
+    Output: 6 D F D
+
+  [Inv ShiftRows]  input: 6 D F D
+    Rule: value 1 stays; values 2, 3, 4 rotate right (position 2 &lt;- value 4, position 3 &lt;- value 2, position 4 &lt;- value 3)
+      position 1: keeps value 1        = 6
+      position 2: takes old value 4    = D
+      position 3: takes old value 2    = D
+      position 4: takes old value 3    = F
+    Output: 6 D D F
+
+  [Inv SubBytes]  input: 6 D D F
+    Rule: find the value inside the S-box; its position (4*row + col) is the original value
+      value 1: 6 (0110) is at row 0, col 0 of the S-box -&gt; original = 0 (0000)
+      value 2: D (1101) is at row 2, col 3 of the S-box -&gt; original = B (1011)
+      value 3: D (1101) is at row 2, col 3 of the S-box -&gt; original = B (1011)
+      value 4: F (1111) is at row 2, col 1 of the S-box -&gt; original = 9 (1001)
+    Output: 0 B B 9
+
+  &gt;&gt; After undoing round 2: 0 B B 9
+
+---------- Undoing round 1 ----------
+
+  [AddRoundKey]  input: 0 B B 9
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 0 ^ 1  (0000 ^ 0001) = 1 (0001)
+      v2 ^ key2 = B ^ 2  (1011 ^ 0010) = 9 (1001)
+      v3 ^ key3 = B ^ 3  (1011 ^ 0011) = 8 (1000)
+      v4 ^ key4 = 9 ^ 4  (1001 ^ 0100) = D (1101)
+    Output: 1 9 8 D
+
+  [Inv MixColumns]  input: 1 9 8 D
+    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)
+      old1 = m1 ^ m3 ^ m4 = 1 ^ 8 ^ D  (0001 ^ 1000 ^ 1101) = 4 (0100)
+      old2 = m2 ^ m4 ^ m1 = 9 ^ D ^ 1  (1001 ^ 1101 ^ 0001) = 5 (0101)
+      old3 = m3 ^ m1 ^ m2 = 8 ^ 1 ^ 9  (1000 ^ 0001 ^ 1001) = 0 (0000)
+      old4 = m4 ^ m2 ^ m3 = D ^ 9 ^ 8  (1101 ^ 1001 ^ 1000) = C (1100)
+    Output: 4 5 0 C
+
+  [Inv ShiftRows]  input: 4 5 0 C
+    Rule: value 1 stays; values 2, 3, 4 rotate right (position 2 &lt;- value 4, position 3 &lt;- value 2, position 4 &lt;- value 3)
+      position 1: keeps value 1        = 4
+      position 2: takes old value 4    = C
+      position 3: takes old value 2    = 5
+      position 4: takes old value 3    = 0
+    Output: 4 C 5 0
+
+  [Inv SubBytes]  input: 4 C 5 0
+    Rule: find the value inside the S-box; its position (4*row + col) is the original value
+      value 1: 4 (0100) is at row 0, col 1 of the S-box -&gt; original = 1 (0001)
+      value 2: C (1100) is at row 0, col 2 of the S-box -&gt; original = 2 (0010)
+      value 3: 5 (0101) is at row 0, col 3 of the S-box -&gt; original = 3 (0011)
+      value 4: 0 (0000) is at row 1, col 0 of the S-box -&gt; original = 4 (0100)
+    Output: 1 2 3 4
+
+  &gt;&gt; After undoing round 1: 1 2 3 4
+
+Decrypted : 1 2 3 4
+Decryption correct: True</pre></div><p><b>Run 2: Character input</b></p><div class="box out"><pre>Mini AES
+--------
+4x4 S-box (row = top 2 bits, column = bottom 2 bits):
+     6  4 12  5
+     0  7  2 14
+     1 15  3 13
+     8 10  9 11
+
+Enter plaintext - 2 characters, or 4 hex values each 0 to F: HI
+Text &#x27;HI&#x27; -&gt; ASCII in hex -&gt; values: 4 8 4 9
+Enter key - 2 characters, or 4 hex values each 0 to F: KY
+Text &#x27;KY&#x27; -&gt; ASCII in hex -&gt; values: 4 B 5 9
+Enter number of rounds (e.g. 4): 2
+
+===== ENCRYPTION =====
+Plaintext: 4 8 4 9
+Key      : 4 B 5 9
+
+---------- Round 1 ----------
+
+  [SubBytes]  input: 4 8 4 9
+    Rule: value -&gt; 4-bit binary -&gt; top 2 bits = row, bottom 2 bits = column -&gt; S-box[row][column]
+      value 1: 4 (0100) -&gt; row 1, col 0 -&gt; S-box[1][0] = 0 (0000)
+      value 2: 8 (1000) -&gt; row 2, col 0 -&gt; S-box[2][0] = 1 (0001)
+      value 3: 4 (0100) -&gt; row 1, col 0 -&gt; S-box[1][0] = 0 (0000)
+      value 4: 9 (1001) -&gt; row 2, col 1 -&gt; S-box[2][1] = F (1111)
+    Output: 0 1 0 F
+
+  [ShiftRows]  input: 0 1 0 F
+    Rule: value 1 stays; values 2, 3, 4 rotate left (position 2 &lt;- value 3, position 3 &lt;- value 4, position 4 &lt;- value 2)
+      position 1: keeps value 1        = 0
+      position 2: takes old value 3    = 0
+      position 3: takes old value 4    = F
+      position 4: takes old value 2    = 1
+    Output: 0 0 F 1
+
+  [MixColumns]  input: 0 0 F 1
+    Rule: new value i = value i XOR next value XOR the one after (wraps around)
+      new1 = v1 ^ v2 ^ v3 = 0 ^ 0 ^ F  (0000 ^ 0000 ^ 1111) = F (1111)
+      new2 = v2 ^ v3 ^ v4 = 0 ^ F ^ 1  (0000 ^ 1111 ^ 0001) = E (1110)
+      new3 = v3 ^ v4 ^ v1 = F ^ 1 ^ 0  (1111 ^ 0001 ^ 0000) = E (1110)
+      new4 = v4 ^ v1 ^ v2 = 1 ^ 0 ^ 0  (0001 ^ 0000 ^ 0000) = 1 (0001)
+    Output: F E E 1
+
+  [AddRoundKey]  input: F E E 1
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = F ^ 4  (1111 ^ 0100) = B (1011)
+      v2 ^ key2 = E ^ B  (1110 ^ 1011) = 5 (0101)
+      v3 ^ key3 = E ^ 5  (1110 ^ 0101) = B (1011)
+      v4 ^ key4 = 1 ^ 9  (0001 ^ 1001) = 8 (1000)
+    Output: B 5 B 8
+
+  &gt;&gt; End of round 1: B 5 B 8
+
+---------- Round 2 ----------
+
+  [SubBytes]  input: B 5 B 8
+    Rule: value -&gt; 4-bit binary -&gt; top 2 bits = row, bottom 2 bits = column -&gt; S-box[row][column]
+      value 1: B (1011) -&gt; row 2, col 3 -&gt; S-box[2][3] = D (1101)
+      value 2: 5 (0101) -&gt; row 1, col 1 -&gt; S-box[1][1] = 7 (0111)
+      value 3: B (1011) -&gt; row 2, col 3 -&gt; S-box[2][3] = D (1101)
+      value 4: 8 (1000) -&gt; row 2, col 0 -&gt; S-box[2][0] = 1 (0001)
+    Output: D 7 D 1
+
+  [ShiftRows]  input: D 7 D 1
+    Rule: value 1 stays; values 2, 3, 4 rotate left (position 2 &lt;- value 3, position 3 &lt;- value 4, position 4 &lt;- value 2)
+      position 1: keeps value 1        = D
+      position 2: takes old value 3    = D
+      position 3: takes old value 4    = 1
+      position 4: takes old value 2    = 7
+    Output: D D 1 7
+
+  [MixColumns]  input: D D 1 7
+    Rule: new value i = value i XOR next value XOR the one after (wraps around)
+      new1 = v1 ^ v2 ^ v3 = D ^ D ^ 1  (1101 ^ 1101 ^ 0001) = 1 (0001)
+      new2 = v2 ^ v3 ^ v4 = D ^ 1 ^ 7  (1101 ^ 0001 ^ 0111) = B (1011)
+      new3 = v3 ^ v4 ^ v1 = 1 ^ 7 ^ D  (0001 ^ 0111 ^ 1101) = B (1011)
+      new4 = v4 ^ v1 ^ v2 = 7 ^ D ^ D  (0111 ^ 1101 ^ 1101) = 7 (0111)
+    Output: 1 B B 7
+
+  [AddRoundKey]  input: 1 B B 7
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 1 ^ 4  (0001 ^ 0100) = 5 (0101)
+      v2 ^ key2 = B ^ B  (1011 ^ 1011) = 0 (0000)
+      v3 ^ key3 = B ^ 5  (1011 ^ 0101) = E (1110)
+      v4 ^ key4 = 7 ^ 9  (0111 ^ 1001) = E (1110)
+    Output: 5 0 E E
+
+  &gt;&gt; End of round 2: 5 0 E E
+
+Ciphertext: 5 0 E E
+
+===== DECRYPTION =====
+Ciphertext: 5 0 E E
+
+---------- Undoing round 2 ----------
+
+  [AddRoundKey]  input: 5 0 E E
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = 5 ^ 4  (0101 ^ 0100) = 1 (0001)
+      v2 ^ key2 = 0 ^ B  (0000 ^ 1011) = B (1011)
+      v3 ^ key3 = E ^ 5  (1110 ^ 0101) = B (1011)
+      v4 ^ key4 = E ^ 9  (1110 ^ 1001) = 7 (0111)
+    Output: 1 B B 7
+
+  [Inv MixColumns]  input: 1 B B 7
+    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)
+      old1 = m1 ^ m3 ^ m4 = 1 ^ B ^ 7  (0001 ^ 1011 ^ 0111) = D (1101)
+      old2 = m2 ^ m4 ^ m1 = B ^ 7 ^ 1  (1011 ^ 0111 ^ 0001) = D (1101)
+      old3 = m3 ^ m1 ^ m2 = B ^ 1 ^ B  (1011 ^ 0001 ^ 1011) = 1 (0001)
+      old4 = m4 ^ m2 ^ m3 = 7 ^ B ^ B  (0111 ^ 1011 ^ 1011) = 7 (0111)
+    Output: D D 1 7
+
+  [Inv ShiftRows]  input: D D 1 7
+    Rule: value 1 stays; values 2, 3, 4 rotate right (position 2 &lt;- value 4, position 3 &lt;- value 2, position 4 &lt;- value 3)
+      position 1: keeps value 1        = D
+      position 2: takes old value 4    = 7
+      position 3: takes old value 2    = D
+      position 4: takes old value 3    = 1
+    Output: D 7 D 1
+
+  [Inv SubBytes]  input: D 7 D 1
+    Rule: find the value inside the S-box; its position (4*row + col) is the original value
+      value 1: D (1101) is at row 2, col 3 of the S-box -&gt; original = B (1011)
+      value 2: 7 (0111) is at row 1, col 1 of the S-box -&gt; original = 5 (0101)
+      value 3: D (1101) is at row 2, col 3 of the S-box -&gt; original = B (1011)
+      value 4: 1 (0001) is at row 2, col 0 of the S-box -&gt; original = 8 (1000)
+    Output: B 5 B 8
+
+  &gt;&gt; After undoing round 2: B 5 B 8
+
+---------- Undoing round 1 ----------
+
+  [AddRoundKey]  input: B 5 B 8
+    Rule: value i XOR key i (bit by bit: result bit is 1 only if the bits differ)
+      v1 ^ key1 = B ^ 4  (1011 ^ 0100) = F (1111)
+      v2 ^ key2 = 5 ^ B  (0101 ^ 1011) = E (1110)
+      v3 ^ key3 = B ^ 5  (1011 ^ 0101) = E (1110)
+      v4 ^ key4 = 8 ^ 9  (1000 ^ 1001) = 1 (0001)
+    Output: F E E 1
+
+  [Inv MixColumns]  input: F E E 1
+    Rule: original value i = mixed i XOR mixed (i+2) XOR mixed (i+3) (wraps around)
+      old1 = m1 ^ m3 ^ m4 = F ^ E ^ 1  (1111 ^ 1110 ^ 0001) = 0 (0000)
+      old2 = m2 ^ m4 ^ m1 = E ^ 1 ^ F  (1110 ^ 0001 ^ 1111) = 0 (0000)
+      old3 = m3 ^ m1 ^ m2 = E ^ F ^ E  (1110 ^ 1111 ^ 1110) = F (1111)
+      old4 = m4 ^ m2 ^ m3 = 1 ^ E ^ E  (0001 ^ 1110 ^ 1110) = 1 (0001)
+    Output: 0 0 F 1
+
+  [Inv ShiftRows]  input: 0 0 F 1
+    Rule: value 1 stays; values 2, 3, 4 rotate right (position 2 &lt;- value 4, position 3 &lt;- value 2, position 4 &lt;- value 3)
+      position 1: keeps value 1        = 0
+      position 2: takes old value 4    = 1
+      position 3: takes old value 2    = 0
+      position 4: takes old value 3    = F
+    Output: 0 1 0 F
+
+  [Inv SubBytes]  input: 0 1 0 F
+    Rule: find the value inside the S-box; its position (4*row + col) is the original value
+      value 1: 0 (0000) is at row 1, col 0 of the S-box -&gt; original = 4 (0100)
+      value 2: 1 (0001) is at row 2, col 0 of the S-box -&gt; original = 8 (1000)
+      value 3: 0 (0000) is at row 1, col 0 of the S-box -&gt; original = 4 (0100)
+      value 4: F (1111) is at row 2, col 1 of the S-box -&gt; original = 9 (1001)
+    Output: 4 8 4 9
+
+  &gt;&gt; After undoing round 1: 4 8 4 9
+
+Decrypted : 4 8 4 9
+Decryption correct: True
+Decrypted as text: HI</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t6"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Sample input</label><select><option value="10100000
+4
+b
+11010111">Binary block</option><option value="10100000
+4
+t
+HELLO
+n
+y">Text, ECB</option><option value="10100000
+4
+t
+HELLO
+y
+10101010
+y">Text, CBC</option></select><label>Input</label><textarea rows="4">10100000
+4
+b
+11010111</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"\"\"\"\nSimplified DES (Feistel cipher) - 8-bit block, 4-bit half blocks\n-----------------------------------------------------------------\nFeatures:\n  1. Initial Permutation (IP) and Final Permutation (FP = exact inverse of IP)\n  2. Feistel rounds (number of rounds chosen by the user)\n  3. Key schedule: one 8-bit key -> one 4-bit key per round\n  4. F function: rotate -> XOR with round key -> S-box (non-linear)\n  5. Decryption using the SAME routine with the round keys reversed\n  6. Text mode: UTF-8 bytes, ECB or CBC mode\n \nBits are stored as Python lists of 0/1, e.g. \"1011\" -> [1, 0, 1, 1].\n\"\"\"\n \n# ------------------------------------------------------------------\n# TABLES\n# ------------------------------------------------------------------\n \n# Initial Permutation table.\n# Meaning: output bit 1 = input bit 2, output bit 2 = input bit 6, and so on.\n# (Positions are 1-based, like in the DES standard.)\nIP_table = [2, 6, 3, 1, 4, 8, 5, 7]\n \n# Final Permutation table = exact INVERSE of IP.\n# If IP moves input bit p to output position i+1, then FP must move it back.\n# So we build FP by writing (i+1) at position p-1.\n# This guarantees FP(IP(x)) = x. (The original C tables were not inverses.)\nFP_table = [0] * 8\nfor i, p in enumerate(IP_table):\n    FP_table[p - 1] = i + 1\n \n# 4-bit S-box (substitution box).\n# It maps every 4-bit value (0..15) to another 4-bit value (0..15) and is a\n# permutation (each number appears exactly once), so it is easy to reason about.\n# Purpose: adds NON-LINEARITY. Without it, the cipher would only use XOR and\n# permutations, which are linear and easy to break with algebra.\nSBOX = [6, 4, 12, 5, 0, 7, 2, 14, 1, 15, 3, 13, 8, 10, 9, 11]\n \n \n# ------------------------------------------------------------------\n# HELPER FUNCTIONS\n# ------------------------------------------------------------------\n \ndef permute(bits, table):\n    \"\"\"Rearrange bits according to a permutation table.\n    Result[j] = bits[table[j] - 1]   (table is 1-based, Python lists are 0-based).\"\"\"\n    return [bits[i - 1] for i in table]\n \n \ndef to_bits(value, n):\n    \"\"\"Convert an integer to a list of n bits (MSB first).\n    Example: to_bits(5, 4) -> [0, 1, 0, 1]\"\"\"\n    return [int(b) for b in format(value, f\"0{n}b\")]\n \n \ndef to_int(bits):\n    \"\"\"Convert a list of bits back to an integer.\n    Example: to_int([0, 1, 0, 1]) -> 5\"\"\"\n    return int(\"\".join(map(str, bits)), 2)\n \n \ndef xor_bits(a, b):\n    \"\"\"Bitwise XOR of two equal-length bit lists.\"\"\"\n    return [x ^ y for x, y in zip(a, b)]\n \n \n# ------------------------------------------------------------------\n# KEY SCHEDULE\n# ------------------------------------------------------------------\n \ndef key_schedule(key8, rounds):\n    \"\"\"Generate one 4-bit round key per round from a single 8-bit key.\n    Each round: rotate the 8-bit key left by 1, then take its left 4 bits.\n    Because the key is rotated every round, each round gets a different key.\"\"\"\n    keys, k = [], key8[:]          # key8[:] makes a copy so the original is untouched\n    for _ in range(rounds):\n        k = k[1:] + k[:1]          # circular left shift by 1\n        keys.append(k[:4])         # round key = first 4 bits\n    return keys\n \n \n# ------------------------------------------------------------------\n# ROUND FUNCTION F\n# ------------------------------------------------------------------\n \ndef F(R, K):\n    \"\"\"Feistel round function: takes the 4-bit right half R and 4-bit key K.\n    Step 1: rotate R left by 1  -> diffusion (spreads bit positions)\n    Step 2: XOR with round key  -> mixes the key into the data\n    Step 3: S-box lookup        -> confusion / non-linearity\n    Note: F does NOT need to be reversible. The Feistel structure makes the\n    whole cipher reversible no matter what F is.\"\"\"\n    rotated = R[1:] + R[:1]                        # rotate left by 1\n    mixed = [r ^ k for r, k in zip(rotated, K)]    # XOR with round key\n    return to_bits(SBOX[to_int(mixed)], 4)         # use the 4 bits as an S-box index\n \n \n# ------------------------------------------------------------------\n# CORE FEISTEL NETWORK\n# ------------------------------------------------------------------\n \ndef bstr(bits):\n    \"\"\"Turn a bit list into a string for printing, e.g. [1, 0, 1] -> '101'.\"\"\"\n    return \"\".join(map(str, bits))\n \n \ndef feistel(block, keys, verbose=False):\n    \"\"\"Run the full cipher on one 8-bit block using the given list of round keys.\n    The SAME function does encryption and decryption; only the key order differs.\n    If verbose=True, the intermediate result after every step is printed.\"\"\"\n    if verbose:\n        print(f\"  Input block               : {bstr(block)}\")\n \n    x = permute(block, IP_table)                   # 1. Initial Permutation\n    L, R = x[:4], x[4:]                            # 2. split into left and right halves\n    if verbose:\n        print(f\"  After Initial Permutation : {bstr(x)}   (L={bstr(L)}, R={bstr(R)})\")\n \n    for n, k in enumerate(keys, 1):                # 3. Feistel rounds (n = round number)\n        f = F(R, k)                                #    f = F(R, K)\n        # New L = old R ; New R = old L XOR f\n        L, R = R, [l ^ fi for l, fi in zip(L, f)]\n        if verbose:\n            print(f\"  {'After Round ' + str(n):\u003c26}: {bstr(L + R)}   \"\n                  f\"(L={bstr(L)}, R={bstr(R)}, key={bstr(k)}, F={bstr(f)})\")\n \n    L, R = R, L                                    # 4. final swap of halves (as in real DES);\n                                                   #    this undoes the extra swap done in the\n                                                   #    last round, which makes decryption work\n    if verbose:\n        print(f\"  After final swap          : {bstr(L + R)}   (L={bstr(L)}, R={bstr(R)})\")\n \n    result = permute(L + R, FP_table)              # 5. join halves + Final Permutation\n    if verbose:\n        print(f\"  After Final Permutation   : {bstr(result)}\")\n    return result\n \n \ndef encrypt(block, keys, verbose=False):\n    \"\"\"Encrypt an 8-bit block: use round keys in order K1, K2, ..., Kn.\"\"\"\n    return feistel(block, keys, verbose)\n \n \ndef decrypt(block, keys, verbose=False):\n    \"\"\"Decrypt an 8-bit block: identical steps, but round keys in REVERSE order\n    Kn, ..., K2, K1. This is the main property of a Feistel cipher.\n    (When traced, 'Round 1' of decryption uses the LAST encryption key.)\"\"\"\n    return feistel(block, keys[::-1], verbose)\n \n \n# ------------------------------------------------------------------\n# INPUT VALIDATION\n# ------------------------------------------------------------------\n \ndef read_bits(prompt, n):\n    \"\"\"Keep asking until the user types exactly n characters made of 0 and 1.\n    Returns them as a list of ints, e.g. \"1010\" -> [1, 0, 1, 0].\"\"\"\n    while True:\n        s = input(prompt).strip()\n        if len(s) == n and set(s) \u003c= {\"0\", \"1\"}:   # set(s) must contain only '0'/'1'\n            return [int(c) for c in s]\n        print(f\"Please enter exactly {n} bits (0/1 only).\")\n \n \n# ------------------------------------------------------------------\n# TEXT MODE: ECB and CBC\n# ------------------------------------------------------------------\n \ndef encrypt_text(msg, keys, iv=None, verbose=False):\n    \"\"\"Encrypt a text message. Returns a list of ciphertext bytes (ints 0-255).\n    iv=None  -> ECB mode: every byte is encrypted independently.\n    iv given -> CBC mode: every byte is XORed with the previous ciphertext block\n                before encryption (the IV acts as the 'previous block' at the start).\"\"\"\n    out, prev = [], iv\n    # Convert text to UTF-8 bytes first so any character (e.g. \u20b9, emoji) works.\n    # Each byte is exactly 8 bits = one cipher block.\n    for byte in msg.encode(\"utf-8\"):\n        block = to_bits(byte, 8)\n        if verbose:\n            print(f\"\\nEncrypting byte {bstr(block)} (value {byte})\")\n        if prev is not None:\n            block = xor_bits(block, prev)          # CBC only: chain with previous cipher block\n            if verbose:\n                print(f\"  After CBC XOR with previous: {bstr(block)}\")\n        c = encrypt(block, keys, verbose)\n        out.append(to_int(c))\n        if iv is not None:                         # CBC only (ECB must not chain)\n            prev = c                               # this ciphertext chains into the next block\n    return out\n \n \ndef decrypt_text(cipher, keys, iv=None, verbose=False):\n    \"\"\"Reverse of encrypt_text. In CBC, the XOR is undone AFTER decrypting the\n    block, using the previous CIPHERTEXT block (not the previous plaintext).\"\"\"\n    out, prev = [], iv\n    for byte in cipher:\n        c = to_bits(byte, 8)\n        if verbose:\n            print(f\"\\nDecrypting byte {bstr(c)} (value {byte})\")\n        block = decrypt(c, keys, verbose)\n        if prev is not None:\n            block = xor_bits(block, prev)          # CBC only: undo the chaining XOR\n            if verbose:\n                print(f\"  After CBC XOR with previous: {bstr(block)}\")\n        out.append(to_int(block))\n        if iv is not None:                         # CBC only\n            prev = c                               # keep the ciphertext block for the next step\n    return bytes(out).decode(\"utf-8\")              # bytes -> original text\n \n \n# ------------------------------------------------------------------\n# MAIN PROGRAM\n# ------------------------------------------------------------------\n \ndef main():\n    key = read_bits(\"Enter 8-bit key: \", 8)\n    rounds = int(input(\"Number of rounds (e.g. 4): \"))\n    keys = key_schedule(key, rounds)               # derive the round keys from the main key\n    print(\"Round keys:\", [\"\".join(map(str, k)) for k in keys])\n \n    mode = input(\"Mode - (b)inary block or (t)ext? \").strip().lower()\n \n    if mode == \"t\":\n        # ---- Text mode ----\n        msg = input(\"Enter message: \")\n        use_cbc = input(\"Use CBC mode? (y/n): \").strip().lower() == \"y\"\n        # Only ask for the IV if CBC is chosen; iv=None means ECB.\n        iv = read_bits(\"Enter 8-bit IV: \", 8) if use_cbc else None\n        # For long messages the trace is long (every character has its own rounds).\n        verbose = input(\"Show round-by-round results? (y/n): \").strip().lower() == \"y\"\n \n        print(\"\\n===== ENCRYPTION =====\" if verbose else \"\")\n        cipher = encrypt_text(msg, keys, iv, verbose)\n        # Ciphertext bytes are often unprintable, so show them in hex.\n        print(\"\\nCiphertext (hex):\", \" \".join(f\"{c:02x}\" for c in cipher))\n \n        print(\"\\n===== DECRYPTION =====\" if verbose else \"\")\n        print(\"Decrypted text  :\", decrypt_text(cipher, keys, iv, verbose))\n    else:\n        # ---- Binary block mode ----\n        P = read_bits(\"Enter 8-bit plaintext: \", 8)\n \n        # Round-by-round results are always shown in binary mode.\n        print(\"\\n===== ENCRYPTION =====\")\n        C = encrypt(P, keys, verbose=True)\n \n        print(\"\\n===== DECRYPTION =====\")\n        D = decrypt(C, keys, verbose=True)\n \n        print(\"\\nPlaintext :\", bstr(P))\n        print(\"Ciphertext:\", bstr(C))\n        print(\"Decrypted :\", bstr(D))\n        print(\"Decryption correct:\", D == P)       # self-check: must always be True\n \n \nmain()"</script></div><h2>1.6 Simplified DES</h2><h3>Working Principle</h3><p>This compact Feistel cipher uses an 8-bit block and 4-bit halves. It illustrates permutations, round-key generation, an S-box and reversed round keys during decryption.</p><h3>Test Input</h3><p>8-bit key: 10100000; Rounds: 4; Mode: binary; Plaintext: 11010111</p><p>Text mode (ECB): message HELLO; 8-bit key: 10100000; Rounds: 4</p><p>Text mode (CBC): message HELLO; 8-bit key: 10100000; IV: 10101010; Rounds: 4</p><p>Each character is converted to its 8-bit ASCII code and processed as one block (H = 01001000, E = 01000101, L = 01001100, O = 01001111).</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>&quot;&quot;&quot;
+Simplified DES (Feistel cipher) - 8-bit block, 4-bit half blocks
+-----------------------------------------------------------------
+Features:
+  1. Initial Permutation (IP) and Final Permutation (FP = exact inverse of IP)
+  2. Feistel rounds (number of rounds chosen by the user)
+  3. Key schedule: one 8-bit key -&gt; one 4-bit key per round
+  4. F function: rotate -&gt; XOR with round key -&gt; S-box (non-linear)
+  5. Decryption using the SAME routine with the round keys reversed
+  6. Text mode: UTF-8 bytes, ECB or CBC mode
+ 
+Bits are stored as Python lists of 0/1, e.g. &quot;1011&quot; -&gt; [1, 0, 1, 1].
+&quot;&quot;&quot;
+ 
+# ------------------------------------------------------------------
+# TABLES
+# ------------------------------------------------------------------
+ 
+# Initial Permutation table.
+# Meaning: output bit 1 = input bit 2, output bit 2 = input bit 6, and so on.
+# (Positions are 1-based, like in the DES standard.)
+IP_table = [2, 6, 3, 1, 4, 8, 5, 7]
+ 
+# Final Permutation table = exact INVERSE of IP.
+# If IP moves input bit p to output position i+1, then FP must move it back.
+# So we build FP by writing (i+1) at position p-1.
+# This guarantees FP(IP(x)) = x. (The original C tables were not inverses.)
+FP_table = [0] * 8
+for i, p in enumerate(IP_table):
+    FP_table[p - 1] = i + 1
+ 
+# 4-bit S-box (substitution box).
+# It maps every 4-bit value (0..15) to another 4-bit value (0..15) and is a
+# permutation (each number appears exactly once), so it is easy to reason about.
+# Purpose: adds NON-LINEARITY. Without it, the cipher would only use XOR and
+# permutations, which are linear and easy to break with algebra.
+SBOX = [6, 4, 12, 5, 0, 7, 2, 14, 1, 15, 3, 13, 8, 10, 9, 11]
+ 
+ 
+# ------------------------------------------------------------------
+# HELPER FUNCTIONS
+# ------------------------------------------------------------------
+ 
+def permute(bits, table):
+    &quot;&quot;&quot;Rearrange bits according to a permutation table.
+    Result[j] = bits[table[j] - 1]   (table is 1-based, Python lists are 0-based).&quot;&quot;&quot;
+    return [bits[i - 1] for i in table]
+ 
+ 
+def to_bits(value, n):
+    &quot;&quot;&quot;Convert an integer to a list of n bits (MSB first).
+    Example: to_bits(5, 4) -&gt; [0, 1, 0, 1]&quot;&quot;&quot;
+    return [int(b) for b in format(value, f&quot;0{n}b&quot;)]
+ 
+ 
+def to_int(bits):
+    &quot;&quot;&quot;Convert a list of bits back to an integer.
+    Example: to_int([0, 1, 0, 1]) -&gt; 5&quot;&quot;&quot;
+    return int(&quot;&quot;.join(map(str, bits)), 2)
+ 
+ 
+def xor_bits(a, b):
+    &quot;&quot;&quot;Bitwise XOR of two equal-length bit lists.&quot;&quot;&quot;
+    return [x ^ y for x, y in zip(a, b)]
+ 
+ 
+# ------------------------------------------------------------------
+# KEY SCHEDULE
+# ------------------------------------------------------------------
+ 
+def key_schedule(key8, rounds):
+    &quot;&quot;&quot;Generate one 4-bit round key per round from a single 8-bit key.
+    Each round: rotate the 8-bit key left by 1, then take its left 4 bits.
+    Because the key is rotated every round, each round gets a different key.&quot;&quot;&quot;
+    keys, k = [], key8[:]          # key8[:] makes a copy so the original is untouched
+    for _ in range(rounds):
+        k = k[1:] + k[:1]          # circular left shift by 1
+        keys.append(k[:4])         # round key = first 4 bits
+    return keys
+ 
+ 
+# ------------------------------------------------------------------
+# ROUND FUNCTION F
+# ------------------------------------------------------------------
+ 
+def F(R, K):
+    &quot;&quot;&quot;Feistel round function: takes the 4-bit right half R and 4-bit key K.
+    Step 1: rotate R left by 1  -&gt; diffusion (spreads bit positions)
+    Step 2: XOR with round key  -&gt; mixes the key into the data
+    Step 3: S-box lookup        -&gt; confusion / non-linearity
+    Note: F does NOT need to be reversible. The Feistel structure makes the
+    whole cipher reversible no matter what F is.&quot;&quot;&quot;
+    rotated = R[1:] + R[:1]                        # rotate left by 1
+    mixed = [r ^ k for r, k in zip(rotated, K)]    # XOR with round key
+    return to_bits(SBOX[to_int(mixed)], 4)         # use the 4 bits as an S-box index
+ 
+ 
+# ------------------------------------------------------------------
+# CORE FEISTEL NETWORK
+# ------------------------------------------------------------------
+ 
+def bstr(bits):
+    &quot;&quot;&quot;Turn a bit list into a string for printing, e.g. [1, 0, 1] -&gt; &#x27;101&#x27;.&quot;&quot;&quot;
+    return &quot;&quot;.join(map(str, bits))
+ 
+ 
+def feistel(block, keys, verbose=False):
+    &quot;&quot;&quot;Run the full cipher on one 8-bit block using the given list of round keys.
+    The SAME function does encryption and decryption; only the key order differs.
+    If verbose=True, the intermediate result after every step is printed.&quot;&quot;&quot;
+    if verbose:
+        print(f&quot;  Input block               : {bstr(block)}&quot;)
+ 
+    x = permute(block, IP_table)                   # 1. Initial Permutation
+    L, R = x[:4], x[4:]                            # 2. split into left and right halves
+    if verbose:
+        print(f&quot;  After Initial Permutation : {bstr(x)}   (L={bstr(L)}, R={bstr(R)})&quot;)
+ 
+    for n, k in enumerate(keys, 1):                # 3. Feistel rounds (n = round number)
+        f = F(R, k)                                #    f = F(R, K)
+        # New L = old R ; New R = old L XOR f
+        L, R = R, [l ^ fi for l, fi in zip(L, f)]
+        if verbose:
+            print(f&quot;  {&#x27;After Round &#x27; + str(n):&lt;26}: {bstr(L + R)}   &quot;
+                  f&quot;(L={bstr(L)}, R={bstr(R)}, key={bstr(k)}, F={bstr(f)})&quot;)
+ 
+    L, R = R, L                                    # 4. final swap of halves (as in real DES);
+                                                   #    this undoes the extra swap done in the
+                                                   #    last round, which makes decryption work
+    if verbose:
+        print(f&quot;  After final swap          : {bstr(L + R)}   (L={bstr(L)}, R={bstr(R)})&quot;)
+ 
+    result = permute(L + R, FP_table)              # 5. join halves + Final Permutation
+    if verbose:
+        print(f&quot;  After Final Permutation   : {bstr(result)}&quot;)
+    return result
+ 
+ 
+def encrypt(block, keys, verbose=False):
+    &quot;&quot;&quot;Encrypt an 8-bit block: use round keys in order K1, K2, ..., Kn.&quot;&quot;&quot;
+    return feistel(block, keys, verbose)
+ 
+ 
+def decrypt(block, keys, verbose=False):
+    &quot;&quot;&quot;Decrypt an 8-bit block: identical steps, but round keys in REVERSE order
+    Kn, ..., K2, K1. This is the main property of a Feistel cipher.
+    (When traced, &#x27;Round 1&#x27; of decryption uses the LAST encryption key.)&quot;&quot;&quot;
+    return feistel(block, keys[::-1], verbose)
+ 
+ 
+# ------------------------------------------------------------------
+# INPUT VALIDATION
+# ------------------------------------------------------------------
+ 
+def read_bits(prompt, n):
+    &quot;&quot;&quot;Keep asking until the user types exactly n characters made of 0 and 1.
+    Returns them as a list of ints, e.g. &quot;1010&quot; -&gt; [1, 0, 1, 0].&quot;&quot;&quot;
+    while True:
+        s = input(prompt).strip()
+        if len(s) == n and set(s) &lt;= {&quot;0&quot;, &quot;1&quot;}:   # set(s) must contain only &#x27;0&#x27;/&#x27;1&#x27;
+            return [int(c) for c in s]
+        print(f&quot;Please enter exactly {n} bits (0/1 only).&quot;)
+ 
+ 
+# ------------------------------------------------------------------
+# TEXT MODE: ECB and CBC
+# ------------------------------------------------------------------
+ 
+def encrypt_text(msg, keys, iv=None, verbose=False):
+    &quot;&quot;&quot;Encrypt a text message. Returns a list of ciphertext bytes (ints 0-255).
+    iv=None  -&gt; ECB mode: every byte is encrypted independently.
+    iv given -&gt; CBC mode: every byte is XORed with the previous ciphertext block
+                before encryption (the IV acts as the &#x27;previous block&#x27; at the start).&quot;&quot;&quot;
+    out, prev = [], iv
+    # Convert text to UTF-8 bytes first so any character (e.g. ₹, emoji) works.
+    # Each byte is exactly 8 bits = one cipher block.
+    for byte in msg.encode(&quot;utf-8&quot;):
+        block = to_bits(byte, 8)
+        if verbose:
+            print(f&quot;\nEncrypting byte {bstr(block)} (value {byte})&quot;)
+        if prev is not None:
+            block = xor_bits(block, prev)          # CBC only: chain with previous cipher block
+            if verbose:
+                print(f&quot;  After CBC XOR with previous: {bstr(block)}&quot;)
+        c = encrypt(block, keys, verbose)
+        out.append(to_int(c))
+        if iv is not None:                         # CBC only (ECB must not chain)
+            prev = c                               # this ciphertext chains into the next block
+    return out
+ 
+ 
+def decrypt_text(cipher, keys, iv=None, verbose=False):
+    &quot;&quot;&quot;Reverse of encrypt_text. In CBC, the XOR is undone AFTER decrypting the
+    block, using the previous CIPHERTEXT block (not the previous plaintext).&quot;&quot;&quot;
+    out, prev = [], iv
+    for byte in cipher:
+        c = to_bits(byte, 8)
+        if verbose:
+            print(f&quot;\nDecrypting byte {bstr(c)} (value {byte})&quot;)
+        block = decrypt(c, keys, verbose)
+        if prev is not None:
+            block = xor_bits(block, prev)          # CBC only: undo the chaining XOR
+            if verbose:
+                print(f&quot;  After CBC XOR with previous: {bstr(block)}&quot;)
+        out.append(to_int(block))
+        if iv is not None:                         # CBC only
+            prev = c                               # keep the ciphertext block for the next step
+    return bytes(out).decode(&quot;utf-8&quot;)              # bytes -&gt; original text
+ 
+ 
+# ------------------------------------------------------------------
+# MAIN PROGRAM
+# ------------------------------------------------------------------
+ 
+def main():
+    key = read_bits(&quot;Enter 8-bit key: &quot;, 8)
+    rounds = int(input(&quot;Number of rounds (e.g. 4): &quot;))
+    keys = key_schedule(key, rounds)               # derive the round keys from the main key
+    print(&quot;Round keys:&quot;, [&quot;&quot;.join(map(str, k)) for k in keys])
+ 
+    mode = input(&quot;Mode - (b)inary block or (t)ext? &quot;).strip().lower()
+ 
+    if mode == &quot;t&quot;:
+        # ---- Text mode ----
+        msg = input(&quot;Enter message: &quot;)
+        use_cbc = input(&quot;Use CBC mode? (y/n): &quot;).strip().lower() == &quot;y&quot;
+        # Only ask for the IV if CBC is chosen; iv=None means ECB.
+        iv = read_bits(&quot;Enter 8-bit IV: &quot;, 8) if use_cbc else None
+        # For long messages the trace is long (every character has its own rounds).
+        verbose = input(&quot;Show round-by-round results? (y/n): &quot;).strip().lower() == &quot;y&quot;
+ 
+        print(&quot;\n===== ENCRYPTION =====&quot; if verbose else &quot;&quot;)
+        cipher = encrypt_text(msg, keys, iv, verbose)
+        # Ciphertext bytes are often unprintable, so show them in hex.
+        print(&quot;\nCiphertext (hex):&quot;, &quot; &quot;.join(f&quot;{c:02x}&quot; for c in cipher))
+ 
+        print(&quot;\n===== DECRYPTION =====&quot; if verbose else &quot;&quot;)
+        print(&quot;Decrypted text  :&quot;, decrypt_text(cipher, keys, iv, verbose))
+    else:
+        # ---- Binary block mode ----
+        P = read_bits(&quot;Enter 8-bit plaintext: &quot;, 8)
+ 
+        # Round-by-round results are always shown in binary mode.
+        print(&quot;\n===== ENCRYPTION =====&quot;)
+        C = encrypt(P, keys, verbose=True)
+ 
+        print(&quot;\n===== DECRYPTION =====&quot;)
+        D = decrypt(C, keys, verbose=True)
+ 
+        print(&quot;\nPlaintext :&quot;, bstr(P))
+        print(&quot;Ciphertext:&quot;, bstr(C))
+        print(&quot;Decrypted :&quot;, bstr(D))
+        print(&quot;Decryption correct:&quot;, D == P)       # self-check: must always be True
+ 
+ 
+main()</pre></div><h3>Output / Results</h3><p><b>Run 1: Binary block mode</b></p><div class="box out"><pre>Enter 8-bit key: 10100000
+Number of rounds (e.g. 4): 4
+Round keys: [&#x27;0100&#x27;, &#x27;1000&#x27;, &#x27;0000&#x27;, &#x27;0000&#x27;]
+Mode - (b)inary block or (t)ext? b
+Enter 8-bit plaintext: 11010111
+
+===== ENCRYPTION =====
+  Input block               : 11010111
+  After Initial Permutation : 11011101   (L=1101, R=1101)
+  After Round 1             : 11010110   (L=1101, R=0110, key=0100, F=1011)
+  After Round 2             : 01101101   (L=0110, R=1101, key=1000, F=0000)
+  After Round 3             : 11011011   (L=1101, R=1011, key=0000, F=1101)
+  After Round 4             : 10110011   (L=1011, R=0011, key=0000, F=1110)
+  After final swap          : 00111011   (L=0011, R=1011)
+  After Final Permutation   : 10111010
+
+===== DECRYPTION =====
+  Input block               : 10111010
+  After Initial Permutation : 00111011   (L=0011, R=1011)
+  After Round 1             : 10111101   (L=1011, R=1101, key=0000, F=1110)
+  After Round 2             : 11010110   (L=1101, R=0110, key=0000, F=1101)
+  After Round 3             : 01101101   (L=0110, R=1101, key=1000, F=0000)
+  After Round 4             : 11011101   (L=1101, R=1101, key=0100, F=1011)
+  After final swap          : 11011101   (L=1101, R=1101)
+  After Final Permutation   : 11010111
+
+Plaintext : 11010111
+Ciphertext: 10111010
+Decrypted : 11010111
+Decryption correct: True</pre></div><p><b>Run 2: Text mode using ECB</b></p><div class="box out"><pre>Enter 8-bit key: 10100000
+Number of rounds (e.g. 4): 4
+Round keys: [&#x27;0100&#x27;, &#x27;1000&#x27;, &#x27;0000&#x27;, &#x27;0000&#x27;]
+Mode - (b)inary block or (t)ext? t
+Enter message: HELLO
+Use CBC mode? (y/n): n
+Show round-by-round results? (y/n): y
+
+===== ENCRYPTION =====
+
+Encrypting byte 01001000 (value 72)
+  Input block               : 01001000
+  After Initial Permutation : 10000010   (L=1000, R=0010)
+  After Round 1             : 00101110   (L=0010, R=1110, key=0100, F=0110)
+  After Round 2             : 11100101   (L=1110, R=0101, key=1000, F=0111)
+  After Round 3             : 01011101   (L=0101, R=1101, key=0000, F=0011)
+  After Round 4             : 11011000   (L=1101, R=1000, key=0000, F=1101)
+  After final swap          : 10001101   (L=1000, R=1101)
+  After Final Permutation   : 01010011
+
+Encrypting byte 01000101 (value 69)
+  Input block               : 01000101
+  After Initial Permutation : 11000100   (L=1100, R=0100)
+  After Round 1             : 01000100   (L=0100, R=0100, key=0100, F=1000)
+  After Round 2             : 01000010   (L=0100, R=0010, key=1000, F=0110)
+  After Round 3             : 00100100   (L=0010, R=0100, key=0000, F=0000)
+  After Round 4             : 01000011   (L=0100, R=0011, key=0000, F=0001)
+  After final swap          : 00110100   (L=0011, R=0100)
+  After Final Permutation   : 10100001
+
+Encrypting byte 01001100 (value 76)
+  Input block               : 01001100
+  After Initial Permutation : 11000010   (L=1100, R=0010)
+  After Round 1             : 00101010   (L=0010, R=1010, key=0100, F=0110)
+  After Round 2             : 10101000   (L=1010, R=1000, key=1000, F=1010)
+  After Round 3             : 10001110   (L=1000, R=1110, key=0000, F=0100)
+  After Round 4             : 11100010   (L=1110, R=0010, key=0000, F=1010)
+  After final swap          : 00101110   (L=0010, R=1110)
+  After Final Permutation   : 00111001
+
+Encrypting byte 01001100 (value 76)
+  Input block               : 01001100
+  After Initial Permutation : 11000010   (L=1100, R=0010)
+  After Round 1             : 00101010   (L=0010, R=1010, key=0100, F=0110)
+  After Round 2             : 10101000   (L=1010, R=1000, key=1000, F=1010)
+  After Round 3             : 10001110   (L=1000, R=1110, key=0000, F=0100)
+  After Round 4             : 11100010   (L=1110, R=0010, key=0000, F=1010)
+  After final swap          : 00101110   (L=0010, R=1110)
+  After Final Permutation   : 00111001
+
+Encrypting byte 01001111 (value 79)
+  Input block               : 01001111
+  After Initial Permutation : 11000111   (L=1100, R=0111)
+  After Round 1             : 01111111   (L=0111, R=1111, key=0100, F=0011)
+  After Round 2             : 11111001   (L=1111, R=1001, key=1000, F=1110)
+  After Round 3             : 10011010   (L=1001, R=1010, key=0000, F=0101)
+  After Round 4             : 10101110   (L=1010, R=1110, key=0000, F=0111)
+  After final swap          : 11101010   (L=1110, R=1010)
+  After Final Permutation   : 01111100
+
+Ciphertext (hex): 53 a1 39 39 7c
+
+===== DECRYPTION =====
+
+Decrypting byte 01010011 (value 83)
+  Input block               : 01010011
+  After Initial Permutation : 10001101   (L=1000, R=1101)
+  After Round 1             : 11010101   (L=1101, R=0101, key=0000, F=1101)
+  After Round 2             : 01011110   (L=0101, R=1110, key=0000, F=0011)
+  After Round 3             : 11100010   (L=1110, R=0010, key=1000, F=0111)
+  After Round 4             : 00101000   (L=0010, R=1000, key=0100, F=0110)
+  After final swap          : 10000010   (L=1000, R=0010)
+  After Final Permutation   : 01001000
+
+Decrypting byte 10100001 (value 161)
+  Input block               : 10100001
+  After Initial Permutation : 00110100   (L=0011, R=0100)
+  After Round 1             : 01000010   (L=0100, R=0010, key=0000, F=0001)
+  After Round 2             : 00100100   (L=0010, R=0100, key=0000, F=0000)
+  After Round 3             : 01000100   (L=0100, R=0100, key=1000, F=0110)
+  After Round 4             : 01001100   (L=0100, R=1100, key=0100, F=1000)
+  After final swap          : 11000100   (L=1100, R=0100)
+  After Final Permutation   : 01000101
+
+Decrypting byte 00111001 (value 57)
+  Input block               : 00111001
+  After Initial Permutation : 00101110   (L=0010, R=1110)
+  After Round 1             : 11101000   (L=1110, R=1000, key=0000, F=1010)
+  After Round 2             : 10001010   (L=1000, R=1010, key=0000, F=0100)
+  After Round 3             : 10100010   (L=1010, R=0010, key=1000, F=1010)
+  After Round 4             : 00101100   (L=0010, R=1100, key=0100, F=0110)
+  After final swap          : 11000010   (L=1100, R=0010)
+  After Final Permutation   : 01001100
+
+Decrypting byte 00111001 (value 57)
+  Input block               : 00111001
+  After Initial Permutation : 00101110   (L=0010, R=1110)
+  After Round 1             : 11101000   (L=1110, R=1000, key=0000, F=1010)
+  After Round 2             : 10001010   (L=1000, R=1010, key=0000, F=0100)
+  After Round 3             : 10100010   (L=1010, R=0010, key=1000, F=1010)
+  After Round 4             : 00101100   (L=0010, R=1100, key=0100, F=0110)
+  After final swap          : 11000010   (L=1100, R=0010)
+  After Final Permutation   : 01001100
+
+Decrypting byte 01111100 (value 124)
+  Input block               : 01111100
+  After Initial Permutation : 11101010   (L=1110, R=1010)
+  After Round 1             : 10101001   (L=1010, R=1001, key=0000, F=0111)
+  After Round 2             : 10011111   (L=1001, R=1111, key=0000, F=0101)
+  After Round 3             : 11110111   (L=1111, R=0111, key=1000, F=1110)
+  After Round 4             : 01111100   (L=0111, R=1100, key=0100, F=0011)
+  After final swap          : 11000111   (L=1100, R=0111)
+  After Final Permutation   : 01001111
+Decrypted text  : HELLO</pre></div><p><b>Run 3: Text mode using CBC</b></p><div class="box out"><pre>Enter 8-bit key: 10100000
+Number of rounds (e.g. 4): 4
+Round keys: [&#x27;0100&#x27;, &#x27;1000&#x27;, &#x27;0000&#x27;, &#x27;0000&#x27;]
+Mode - (b)inary block or (t)ext? t
+Enter message: HELLO
+Use CBC mode? (y/n): y
+Enter 8-bit IV: 10101010
+Show round-by-round results? (y/n): y
+
+===== ENCRYPTION =====
+
+Encrypting byte 01001000 (value 72)
+  After CBC XOR with previous: 11100010
+  Input block               : 11100010
+  After Initial Permutation : 10110001   (L=1011, R=0001)
+  After Round 1             : 00011001   (L=0001, R=1001, key=0100, F=0010)
+  After Round 2             : 10011100   (L=1001, R=1100, key=1000, F=1101)
+  After Round 3             : 11000110   (L=1100, R=0110, key=0000, F=1111)
+  After Round 4             : 01100100   (L=0110, R=0100, key=0000, F=1000)
+  After final swap          : 01000110   (L=0100, R=0110)
+  After Final Permutation   : 00001101
+
+Encrypting byte 01000101 (value 69)
+  After CBC XOR with previous: 01001000
+  Input block               : 01001000
+  After Initial Permutation : 10000010   (L=1000, R=0010)
+  After Round 1             : 00101110   (L=0010, R=1110, key=0100, F=0110)
+  After Round 2             : 11100101   (L=1110, R=0101, key=1000, F=0111)
+  After Round 3             : 01011101   (L=0101, R=1101, key=0000, F=0011)
+  After Round 4             : 11011000   (L=1101, R=1000, key=0000, F=1101)
+  After final swap          : 10001101   (L=1000, R=1101)
+  After Final Permutation   : 01010011
+
+Encrypting byte 01001100 (value 76)
+  After CBC XOR with previous: 00011111
+  Input block               : 00011111
+  After Initial Permutation : 01001111   (L=0100, R=1111)
+  After Round 1             : 11111001   (L=1111, R=1001, key=0100, F=1101)
+  After Round 2             : 10010010   (L=1001, R=0010, key=1000, F=1101)
+  After Round 3             : 00101001   (L=0010, R=1001, key=0000, F=0000)
+  After Round 4             : 10010111   (L=1001, R=0111, key=0000, F=0101)
+  After final swap          : 01111001   (L=0111, R=1001)
+  After Final Permutation   : 10110110
+
+Encrypting byte 01001100 (value 76)
+  After CBC XOR with previous: 11111010
+  Input block               : 11111010
+  After Initial Permutation : 10111011   (L=1011, R=1011)
+  After Round 1             : 10111110   (L=1011, R=1110, key=0100, F=0101)
+  After Round 2             : 11101100   (L=1110, R=1100, key=1000, F=0111)
+  After Round 3             : 11000001   (L=1100, R=0001, key=0000, F=1111)
+  After Round 4             : 00010000   (L=0001, R=0000, key=0000, F=1100)
+  After final swap          : 00000001   (L=0000, R=0001)
+  After Final Permutation   : 00000010
+
+Encrypting byte 01001111 (value 79)
+  After CBC XOR with previous: 01001101
+  Input block               : 01001101
+  After Initial Permutation : 11000110   (L=1100, R=0110)
+  After Round 1             : 01101101   (L=0110, R=1101, key=0100, F=0001)
+  After Round 2             : 11010011   (L=1101, R=0011, key=1000, F=0101)
+  After Round 3             : 00111111   (L=0011, R=1111, key=0000, F=0010)
+  After Round 4             : 11111000   (L=1111, R=1000, key=0000, F=1011)
+  After final swap          : 10001111   (L=1000, R=1111)
+  After Final Permutation   : 01011011
+
+Ciphertext (hex): 0d 53 b6 02 5b
+
+===== DECRYPTION =====
+
+Decrypting byte 00001101 (value 13)
+  Input block               : 00001101
+  After Initial Permutation : 01000110   (L=0100, R=0110)
+  After Round 1             : 01101100   (L=0110, R=1100, key=0000, F=1000)
+  After Round 2             : 11001001   (L=1100, R=1001, key=0000, F=1111)
+  After Round 3             : 10010001   (L=1001, R=0001, key=1000, F=1101)
+  After Round 4             : 00011011   (L=0001, R=1011, key=0100, F=0010)
+  After final swap          : 10110001   (L=1011, R=0001)
+  After Final Permutation   : 11100010
+  After CBC XOR with previous: 01001000
+
+Decrypting byte 01010011 (value 83)
+  Input block               : 01010011
+  After Initial Permutation : 10001101   (L=1000, R=1101)
+  After Round 1             : 11010101   (L=1101, R=0101, key=0000, F=1101)
+  After Round 2             : 01011110   (L=0101, R=1110, key=0000, F=0011)
+  After Round 3             : 11100010   (L=1110, R=0010, key=1000, F=0111)
+  After Round 4             : 00101000   (L=0010, R=1000, key=0100, F=0110)
+  After final swap          : 10000010   (L=1000, R=0010)
+  After Final Permutation   : 01001000
+  After CBC XOR with previous: 01000101
+
+Decrypting byte 10110110 (value 182)
+  Input block               : 10110110
+  After Initial Permutation : 01111001   (L=0111, R=1001)
+  After Round 1             : 10010010   (L=1001, R=0010, key=0000, F=0101)
+  After Round 2             : 00101001   (L=0010, R=1001, key=0000, F=0000)
+  After Round 3             : 10011111   (L=1001, R=1111, key=1000, F=1101)
+  After Round 4             : 11110100   (L=1111, R=0100, key=0100, F=1101)
+  After final swap          : 01001111   (L=0100, R=1111)
+  After Final Permutation   : 00011111
+  After CBC XOR with previous: 01001100
+
+Decrypting byte 00000010 (value 2)
+  Input block               : 00000010
+  After Initial Permutation : 00000001   (L=0000, R=0001)
+  After Round 1             : 00011100   (L=0001, R=1100, key=0000, F=1100)
+  After Round 2             : 11001110   (L=1100, R=1110, key=0000, F=1111)
+  After Round 3             : 11101011   (L=1110, R=1011, key=1000, F=0111)
+  After Round 4             : 10111011   (L=1011, R=1011, key=0100, F=0101)
+  After final swap          : 10111011   (L=1011, R=1011)
+  After Final Permutation   : 11111010
+  After CBC XOR with previous: 01001100
+
+Decrypting byte 01011011 (value 91)
+  Input block               : 01011011
+  After Initial Permutation : 10001111   (L=1000, R=1111)
+  After Round 1             : 11110011   (L=1111, R=0011, key=0000, F=1011)
+  After Round 2             : 00111101   (L=0011, R=1101, key=0000, F=0010)
+  After Round 3             : 11010110   (L=1101, R=0110, key=1000, F=0101)
+  After Round 4             : 01101100   (L=0110, R=1100, key=0100, F=0001)
+  After final swap          : 11000110   (L=1100, R=0110)
+  After Final Permutation   : 01001101
+  After CBC XOR with previous: 01001111
+Decrypted text  : HELLO</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t7"><div class="lab py"><h3>Run this program</h3><p class="note">Runs the program shown below, in your browser. Type one input per line, in the order the program asks.</p><label>Input</label><textarea rows="3">HELLO WORLD
+SECRET</textarea><div class="row"><button class="run">▶ Run</button></div><pre class="screen">Press Run to see the output.</pre><script type="application/json">"def rc4(data, key):\n    \"\"\"RC4 stream-cipher demonstration. Returns transformed bytes.\"\"\"\n    if not key:\n        raise ValueError(\"Key must not be empty\")\n    # Key Scheduling Algorithm (KSA)\n    S = list(range(256))\n    j = 0\n    for i in range(256):\n        j = (j + S[i] + key[i % len(key)]) % 256\n        S[i], S[j] = S[j], S[i]\n    # Pseudo-Random Generation Algorithm (PRGA)\n    i = j = 0\n    output = bytearray()\n    for value in data:\n        i = (i + 1) % 256\n        j = (j + S[i]) % 256\n        S[i], S[j] = S[j], S[i]\n        k = S[(S[i] + S[j]) % 256]\n        output.append(value ^ k)\n    return bytes(output)\n \nmessage = input(\"Enter plaintext: \").encode(\"utf-8\")\nkey_text = input(\"Enter secret key: \").encode(\"utf-8\")\nif not key_text:\n    raise ValueError(\"Secret key cannot be empty\")\n \nciphertext = rc4(message, key_text)\nprint(\"Ciphertext (hex):\", ciphertext.hex())\nrecovered = rc4(ciphertext, key_text)  # RC4 uses the same operation for decryption.\nprint(\"Decrypted:\", recovered.decode(\"utf-8\"))\nprint(\"Decryption correct:\", recovered == message)"</script></div><h2>1.7 RC4</h2><h3>Working Principle</h3><p>RC4 is a byte-oriented stream cipher. KSA initializes and permutes the 256-byte state; PRGA generates keystream bytes that are XORed with the message. RC4 is obsolete and insecure for real-world use.</p><h3>Test Input</h3><p>Plaintext: HELLO WORLD; Secret key: SECRET</p><h3>Program Code</h3><div class="box code"><button class="copy">Copy</button><pre>def rc4(data, key):
+    &quot;&quot;&quot;RC4 stream-cipher demonstration. Returns transformed bytes.&quot;&quot;&quot;
+    if not key:
+        raise ValueError(&quot;Key must not be empty&quot;)
+    # Key Scheduling Algorithm (KSA)
+    S = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + S[i] + key[i % len(key)]) % 256
+        S[i], S[j] = S[j], S[i]
+    # Pseudo-Random Generation Algorithm (PRGA)
+    i = j = 0
+    output = bytearray()
+    for value in data:
+        i = (i + 1) % 256
+        j = (j + S[i]) % 256
+        S[i], S[j] = S[j], S[i]
+        k = S[(S[i] + S[j]) % 256]
+        output.append(value ^ k)
+    return bytes(output)
+ 
+message = input(&quot;Enter plaintext: &quot;).encode(&quot;utf-8&quot;)
+key_text = input(&quot;Enter secret key: &quot;).encode(&quot;utf-8&quot;)
+if not key_text:
+    raise ValueError(&quot;Secret key cannot be empty&quot;)
+ 
+ciphertext = rc4(message, key_text)
+print(&quot;Ciphertext (hex):&quot;, ciphertext.hex())
+recovered = rc4(ciphertext, key_text)  # RC4 uses the same operation for decryption.
+print(&quot;Decrypted:&quot;, recovered.decode(&quot;utf-8&quot;))
+print(&quot;Decryption correct:&quot;, recovered == message)</pre></div><h3>Output / Results</h3><div class="box out"><pre>Ciphertext (hex): d42b203340007487b02af8
+Decrypted: HELLO WORLD
+Decryption correct: True</pre></div><p>The execution demonstrates both encryption and the corresponding decryption operation. The recovered output is consistent with the supplied test input.</p></section><section id="t8"><h2>Experiment 1 – Result and Security Observations</h2><p>The seven Python demonstrations were executed with the sample inputs recorded in this journal. For each implementation, the decryption operation recovered the original input (with the noted Playfair padding convention).</p><h2>Comparative Security Observations</h2><ul><li>Caesar and monoalphabetic substitution ciphers are vulnerable to frequency analysis and have very small effective key spaces.</li><li>Playfair encrypts pairs of letters and reduces simple single-letter frequency leakage, but it is not secure against modern cryptanalysis.</li><li>Hill provides block-based linear transformation, but its linear structure makes it vulnerable to known-plaintext attacks.</li><li>The Mini AES and Simplified DES programs are reduced educational constructions and do not provide the security of standardized AES or DES-family implementations.</li><li>RC4 has known keystream biases and protocol-level weaknesses; it should not be used in new security designs.</li></ul><h2>Result</h2><p>Thus, classical and symmetric-key cipher mechanisms were studied and implemented in Python. Encryption and decryption were demonstrated, and the security limitations of the respective algorithms were identified.</p></section></main>
+<div id="zoom"><img alt=""></div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show('t0');
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.matches('.copy')){const x=t.nextElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>t.textContent='Copied',()=>{getSelection().selectAllChildren(t.nextElementSibling);t.textContent='Press Ctrl+C'})}
+ if(t.matches('figure img')){$('#zoom img').src=t.src;$('#zoom').style.display='block'}
+ if(t.closest('#zoom'))$('#zoom').style.display='none';
+ const p=t.closest('.pick');if(p){const lab=p.closest('.lab');$$('.pick',lab).forEach(b=>b.classList.toggle('on',b===p));$$('.ev',lab).forEach(v=>v.hidden=v.dataset.k!==p.dataset.k)}});
+
+let pyP;function loadPy(){return pyP||(pyP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>window.loadPyodide().then(ok,no);s.onerror=()=>{pyP=null;no(new Error('Could not load the Python runtime. Check the internet connection.'))};document.head.appendChild(s)}))}
+const DRIVER=`
+import builtins,io,contextlib,traceback
+def _run(code,stdin):
+    lines=iter(stdin.split("\\n")); buf=io.StringIO()
+    def inp(prompt=""):
+        try: v=next(lines)
+        except StopIteration: raise EOFError("The program asked for more input than was given.")
+        print(str(prompt)+v); return v
+    with contextlib.redirect_stdout(buf):
+        try: exec(code,{"__name__":"__main__","input":inp})
+        except Exception as e: print(type(e).__name__+": "+str(e))
+    return buf.getvalue()
+`;
+$$('.py').forEach(lab=>{const b=$('.run',lab),out=$('.screen',lab),inp=$('textarea',lab),sel=$('select',lab);
+ if(sel)sel.onchange=()=>inp.value=sel.value;
+ b.onclick=async()=>{b.disabled=true;out.textContent='Loading Python (first run takes a few seconds)...';
+  try{const py=await loadPy();py.runPython(DRIVER);const f=py.globals.get('_run');out.textContent=f(JSON.parse($('script[type="application/json"]',lab).textContent),inp.value)}catch(e){out.textContent=e.message}b.disabled=false}});
+</script></body></html>
