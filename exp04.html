@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance and Security Analysis of Digital Signature Algorithms</title><style>:root{--navy:#17365d;--blue:#2e74b5;--bg:#f6f8fb;--line:#d8e1ec}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1f2933}
+header{background:var(--navy);color:#fff;padding:22px 20px}header h1{margin:4px 0 0;font-size:1.45rem;line-height:1.3}.eyebrow{font-size:.8rem;letter-spacing:.06em;opacity:.8}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.tab.on,button.run,button.pick.on{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.6;cursor:wait}
+main{max-width:920px;margin:auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
+h2{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:4px;font-size:1.25rem;margin-top:28px}h3{color:var(--blue);font-size:1.05rem}
+.box{position:relative;border-radius:10px;margin:12px 0;border:1px solid var(--line);background:#fff;border-left:4px solid var(--blue)}.box.out{background:#eef7ee;border-left-color:#4e9a57}
+pre{margin:0;padding:12px 14px;overflow:auto;max-height:420px;font:13px/1.45 Consolas,Menlo,monospace}.copy{position:absolute;right:8px;top:8px;font-size:.75rem;padding:2px 9px}
+figure{margin:18px 0;text-align:center}figure img{max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}figcaption{font-size:.85rem;color:#5f6b76}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.lab{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:16px;margin:0 0 24px}.lab h3{margin-top:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:8px 0 2px}input,textarea,select{width:100%;font:14px Consolas,Menlo,monospace;padding:8px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.screen{background:#0f172a;color:#d1fae5;border-radius:10px;min-height:48px;white-space:pre-wrap;word-break:break-word}
+.note{font-size:.85rem;color:#5f6b76}.hero{text-align:center}.logo{max-width:340px;width:90%}.bar{height:14px;background:var(--blue);border-radius:4px;min-width:2px}
+#zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto;padding:20px;cursor:zoom-out}#zoom img{display:block;margin:auto;min-width:min(100%,900px);max-width:1400px}
+</style></head><body>
+<header><div class="eyebrow">CNS Lab · Experiment 4</div><h1>Performance and Security Analysis of Digital Signature Algorithms</h1></header><nav><button class="tab" data-t="t0">Overview</button><button class="tab" data-t="t1">Algorithm</button><button class="tab" data-t="t2">Program</button><button class="tab" data-t="t3">Output &amp; Evidence</button><button class="tab" data-t="t4">Analysis &amp; Result</button></nav><main><section id="t0"><h2>1. Problem Statement</h2><p>To study and implement RSA and DSA digital signature algorithms using the OpenSSL cryptographic library, and to verify the authenticity and integrity of signed messages.</p><h2>2. Objectives</h2><ul><li>To understand the purpose and working of digital signatures.</li><li>To generate public and private key pairs using RSA and DSA.</li><li>To create a digital signature using the sender&#x27;s private key.</li><li>To verify a digital signature using the corresponding public key.</li><li>To observe verification failure when the signed message is modified.</li><li>To compare RSA and DSA as digital signature algorithms.</li></ul><h2>3. Software and Hardware Requirements</h2><ul><li>Hardware: Computer system with a supported operating system.</li><li>Software: C compiler (GCC or equivalent), OpenSSL development library and OpenSSL 3.x recommended.</li><li>Programming language: C.</li></ul><h2>4. Theory</h2><h3>4.1 Digital Signature</h3><p>A digital signature is a cryptographic mechanism used to provide message authentication, integrity and non-repudiation support. The sender signs a message using a private key. The receiver uses the corresponding public key to verify the signature. If the message is modified after signing, verification should fail.</p><p>A digital signature does not encrypt the message. Confidentiality, if required, must be provided separately using an encryption mechanism.</p><h3>4.2 RSA Digital Signature</h3><p>RSA is a public-key cryptographic algorithm that can be used for digital signatures. A key pair consists of an RSA private key and its corresponding public key. In a typical RSA signature operation, a message digest is computed and the private key is used by the signature scheme to create a signature. The receiver verifies it with the public key.</p><p>This experiment uses RSA with a 2048-bit key and the OpenSSL EVP signing interface. OpenSSL applies the signature scheme&#x27;s required encoding and padding; the program does not manually perform raw RSA exponentiation.</p><h3>4.3 Digital Signature Algorithm (DSA)</h3><p>DSA is a digital signature algorithm specified in the Digital Signature Standard (DSS). It is used for generating and verifying digital signatures and is not an encryption algorithm. DSA uses domain parameters and a private/public key pair. The private key is used to sign, while the public key is used to verify.</p><p>This experiment requests 2048-bit DSA parameters with a 256-bit subgroup and uses SHA-256 through the OpenSSL EVP interface. DSA is used here for educational demonstration; deployment choices should follow current organisational and standards guidance.</p><h3>4.4 SHA-256 in the Signature Process</h3><p>The program uses SHA-256 as the digest algorithm for both RSA and DSA. The OpenSSL EVP_DigestSign and EVP_DigestVerify interfaces perform the digest-and-sign and digest-and-verify operations. The signature is bound to the message that was supplied during signing.</p><h3>4.5 RSA and DSA Comparison</h3><div class="tw"><table><tr><th>Feature</th><th>RSA Signature</th><th>DSA Signature</th></tr><tr><td>Algorithm type</td><td>RSA public-key algorithm</td><td>Digital Signature Algorithm</td></tr><tr><td>Key pair</td><td>RSA private and public keys</td><td>DSA private and public keys</td></tr><tr><td>Signing</td><td>Private key creates signature</td><td>Private key creates signature</td></tr><tr><td>Verification</td><td>Public key verifies signature</td><td>Public key verifies signature</td></tr><tr><td>Encryption</td><td>RSA can also be used in encryption schemes</td><td>DSA is for signatures, not encryption</td></tr></table></div></section><section id="t1"><h2>5. Algorithm / Procedure</h2><h3>5.1 RSA Digital Signature</h3><ol><li>Generate an RSA key pair using a 2048-bit modulus.</li><li>Read the message to be signed.</li><li>Compute the message digest and generate the signature using the RSA private key.</li><li>Verify the signature using the corresponding public key.</li><li>Read a message for the tampering test and verify it against the original signature.</li><li>Display the verification result.</li></ol><h3>5.2 DSA Digital Signature</h3><ol><li>Generate DSA domain parameters with a 2048-bit parameter size and 256-bit subgroup.</li><li>Generate the DSA private and public key pair.</li><li>Read the message to be signed.</li><li>Generate the signature using the DSA private key and SHA-256.</li><li>Verify the signature using the DSA public key.</li><li>Verify again using a message supplied for the tampering test and display the result.</li></ol></section><section id="t2"><div class="lab"><h3>Try an RSA-2048 signature</h3><p class="note">Runs live with Web Crypto. Browsers do not provide DSA, so see the recorded DSA test cases below.</p><label>Message to sign</label><input id="m" value="Hello World"><label>Message for tampering test</label><input id="r" value="Hello world"><div class="row"><button class="run" id="s">▶ Sign and verify</button></div><pre class="screen" id="o1">Press Run to see the output.</pre></div><h2>6. Program Code</h2><p>The following menu-driven C program implements RSA and DSA signing and verification using OpenSSL EVP APIs. It also checks verification against a message entered for a tampering test.</p><div class="box code"><button class="copy">Copy</button><pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;openssl/evp.h&gt;
+#include &lt;openssl/err.h&gt;
+#include &lt;openssl/rsa.h&gt;
+#include &lt;openssl/dsa.h&gt;
+ 
+#define MAX_MESSAGE 4096
+ 
+static int read_line(const char *prompt, char *buffer, size_t size) {
+    printf(&quot;%s&quot;, prompt);
+    if (fgets(buffer, (int)size, stdin) == NULL)
+        return 0;
+    buffer[strcspn(buffer, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    return 1;
+}
+ 
+static EVP_PKEY *generate_rsa_key(void) {
+    EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_from_name(NULL, &quot;RSA&quot;, NULL);
+    EVP_PKEY *key = NULL;
+ 
+    if (ctx == NULL)
+        return NULL;
+ 
+    if (EVP_PKEY_keygen_init(ctx) &lt;= 0 ||
+        EVP_PKEY_CTX_set_rsa_keygen_bits(ctx, 2048) &lt;= 0 ||
+        EVP_PKEY_keygen(ctx, &amp;key) &lt;= 0) {
+        EVP_PKEY_free(key);
+        key = NULL;
+    }
+ 
+    EVP_PKEY_CTX_free(ctx);
+    return key;
+}
+ 
+static EVP_PKEY *generate_dsa_key(void) {
+    EVP_PKEY_CTX *param_ctx = NULL;
+    EVP_PKEY_CTX *key_ctx = NULL;
+    EVP_PKEY *params = NULL;
+    EVP_PKEY *key = NULL;
+ 
+    param_ctx = EVP_PKEY_CTX_new_from_name(NULL, &quot;DSA&quot;, NULL);
+    if (param_ctx == NULL)
+        goto cleanup;
+ 
+    if (EVP_PKEY_paramgen_init(param_ctx) &lt;= 0 ||
+        EVP_PKEY_CTX_set_dsa_paramgen_bits(param_ctx, 2048) &lt;= 0 ||
+        EVP_PKEY_CTX_set_dsa_paramgen_q_bits(param_ctx, 256) &lt;= 0 ||
+        EVP_PKEY_paramgen(param_ctx, &amp;params) &lt;= 0)
+        goto cleanup;
+ 
+    key_ctx = EVP_PKEY_CTX_new_from_pkey(NULL, params, NULL);
+    if (key_ctx == NULL)
+        goto cleanup;
+ 
+    if (EVP_PKEY_keygen_init(key_ctx) &lt;= 0 ||
+        EVP_PKEY_keygen(key_ctx, &amp;key) &lt;= 0) {
+        EVP_PKEY_free(key);
+        key = NULL;
+    }
+ 
+cleanup:
+    EVP_PKEY_CTX_free(param_ctx);
+    EVP_PKEY_CTX_free(key_ctx);
+    EVP_PKEY_free(params);
+    return key;
+}
+ 
+static int sign_message(EVP_PKEY *key, const char *message,
+                        unsigned char **signature, size_t *signature_len) {
+    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    size_t required_len = 0;
+    int ok = 0;
+ 
+    if (mdctx == NULL)
+        return 0;
+ 
+    if (EVP_DigestSignInit(mdctx, NULL, EVP_sha256(), NULL, key) &lt;= 0)
+        goto cleanup;
+ 
+    if (EVP_DigestSign(mdctx, NULL, &amp;required_len,
+                       (const unsigned char *)message,
+                       strlen(message)) &lt;= 0)
+        goto cleanup;
+ 
+    *signature = OPENSSL_malloc(required_len);
+    if (*signature == NULL)
+        goto cleanup;
+ 
+    if (EVP_DigestSign(mdctx, *signature, &amp;required_len,
+                       (const unsigned char *)message,
+                       strlen(message)) &lt;= 0) {
+        OPENSSL_free(*signature);
+        *signature = NULL;
+        goto cleanup;
+    }
+ 
+    *signature_len = required_len;
+    ok = 1;
+ 
+cleanup:
+    EVP_MD_CTX_free(mdctx);
+    return ok;
+}
+ 
+static int verify_signature(EVP_PKEY *key, const char *message,
+                            const unsigned char *signature,
+                            size_t signature_len) {
+    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    int result = -1;
+ 
+    if (mdctx == NULL)
+        return -1;
+ 
+    if (EVP_DigestVerifyInit(mdctx, NULL, EVP_sha256(), NULL, key) &lt;= 0)
+        goto cleanup;
+ 
+    result = EVP_DigestVerify(mdctx, signature, signature_len,
+                              (const unsigned char *)message,
+                              strlen(message));
+ 
+cleanup:
+    EVP_MD_CTX_free(mdctx);
+    return result;
+}
+ 
+static void run_algorithm(const char *name, EVP_PKEY *(*keygen)(void)) {
+    char message[MAX_MESSAGE], modified[MAX_MESSAGE];
+    EVP_PKEY *key = NULL;
+    unsigned char *signature = NULL;
+    size_t signature_len = 0;
+    int valid;
+ 
+    printf(&quot;\n========== %s DIGITAL SIGNATURE ==========\n&quot;, name);
+    if (!read_line(&quot;Enter message to sign: &quot;, message, sizeof(message)))
+        return;
+ 
+    printf(&quot;Generating %s key pair...\n&quot;, name);
+    key = keygen();
+    if (key == NULL) {
+        printf(&quot;Key generation failed. Check OpenSSL support and error details.\n&quot;);
+        ERR_print_errors_fp(stderr);
+        return;
+    }
+ 
+    if (!sign_message(key, message, &amp;signature, &amp;signature_len)) {
+        printf(&quot;Digital signature generation failed.\n&quot;);
+        ERR_print_errors_fp(stderr);
+        goto cleanup;
+    }
+ 
+    printf(&quot;Signature generated successfully.\n&quot;);
+    printf(&quot;Signature size: %zu bytes\n&quot;, signature_len);
+ 
+    valid = verify_signature(key, message, signature, signature_len);
+    if (valid == 1)
+        printf(&quot;Verification of original message: SUCCESS\n&quot;);
+    else
+        printf(&quot;Verification of original message: FAILED or ERROR\n&quot;);
+ 
+    if (!read_line(&quot;Enter message for tampering test: &quot;,
+                   modified, sizeof(modified)))
+        goto cleanup;
+ 
+    valid = verify_signature(key, modified, signature, signature_len);
+    if (valid == 1)
+        printf(&quot;Verification of entered message: SUCCESS\n&quot;);
+    else if (valid == 0)
+        printf(&quot;Verification of entered message: FAILED (message/signature mismatch)\n&quot;);
+    else
+        printf(&quot;Verification could not be completed due to an error.\n&quot;);
+ 
+cleanup:
+    OPENSSL_free(signature);
+    EVP_PKEY_free(key);
+}
+ 
+int main(void) {
+    char choice_text[32];
+    int choice;
+ 
+    for (;;) {
+        printf(&quot;\n============================================\n&quot;);
+        printf(&quot;       DIGITAL SIGNATURE ALGORITHMS\n&quot;);
+        printf(&quot;============================================\n&quot;);
+        printf(&quot;1. RSA Digital Signature\n&quot;);
+        printf(&quot;2. DSA Digital Signature\n&quot;);
+        printf(&quot;3. Exit\n&quot;);
+ 
+        if (!read_line(&quot;Enter your choice: &quot;, choice_text, sizeof(choice_text)))
+            break;
+ 
+        choice = atoi(choice_text);
+        switch (choice) {
+            case 1:
+                run_algorithm(&quot;RSA&quot;, generate_rsa_key);
+                break;
+            case 2:
+                run_algorithm(&quot;DSA&quot;, generate_dsa_key);
+                break;
+            case 3:
+                printf(&quot;Exiting program.\n&quot;);
+                return 0;
+            default:
+                printf(&quot;Invalid choice. Select 1, 2, or 3.\n&quot;);
+        }
+    }
+    return 0;
+}</pre></div><h3>Output / Results</h3><h3>Test Case 4.1 – RSA with original message</h3><p>Input: Select RSA; sign Hello World; enter Hello World for the verification test.</p><div class="box out"><pre>Enter your choice: 1
+========== RSA DIGITAL SIGNATURE ==========
+Enter message to sign: Hello World
+Generating RSA key pair...
+Signature generated successfully.
+Signature size: 256 bytes
+Verification of original message: SUCCESS
+Enter message for tampering test: Hello World
+Verification of entered message: SUCCESS</pre></div><h3>Test Case 4.2 – RSA with modified message</h3><p>Input: Select RSA; sign Hello World; enter Hello world for the verification test.</p><div class="box out"><pre>Enter your choice: 1
+========== RSA DIGITAL SIGNATURE ==========
+Enter message to sign: Hello World
+Generating RSA key pair...
+Signature generated successfully.
+Signature size: 256 bytes
+Verification of original message: SUCCESS
+Enter message for tampering test: Hello world
+Verification of entered message: FAILED (message/signature mismatch)</pre></div><h3>Test Case 4.3 – DSA with original message</h3><p>Input: Select DSA; sign Hello World; enter Hello World for the verification test.</p><div class="box out"><pre>Enter your choice: 2
+========== DSA DIGITAL SIGNATURE ==========
+Enter message to sign: Hello World
+Generating DSA key pair...
+Signature generated successfully.
+Signature size: 70 bytes
+Verification of original message: SUCCESS
+Enter message for tampering test: Hello World
+Verification of entered message: SUCCESS</pre></div><h3>Test Case 4.4 – DSA with modified message</h3><p>Input: Select DSA; sign Hello World; enter Hello world for the verification test.</p><div class="box out"><pre>Enter your choice: 2
+========== DSA DIGITAL SIGNATURE ==========
+Enter message to sign: Hello World
+Generating DSA key pair...
+Signature generated successfully.
+Signature size: 71 bytes
+Verification of original message: SUCCESS
+Enter message for tampering test: Hello world
+Verification of entered message: FAILED (message/signature mismatch)</pre></div><p>Note: RSA uses a 2048-bit key, so its signature is 256 bytes. DSA signatures use DER encoding and their byte length can vary. Generated keys and signature values also vary between runs.</p><h2>7. Compilation and Execution</h2><p>Save the program as digital_signature.c. The example below assumes GCC and OpenSSL development headers and libraries are installed and available in the compiler&#x27;s search paths.</p><div class="box code"><button class="copy">Copy</button><pre>gcc digital_signature.c -o digital_signature -lcrypto
+./digital_signature</pre></div><p>On Windows, run digital_signature.exe after compilation. Depending on the OpenSSL distribution, the compiler may also require explicit include and library directory options. OpenSSL 3.x is recommended because the program uses provider-based EVP key-generation functions.</p></section><section id="t3"><h2>8. Execution Procedure</h2><p>Run the program and select RSA Digital Signature. Enter the message to be signed. The program generates an RSA key pair, creates a signature, and verifies the original message. When prompted for the tampering test, enter the same message to observe successful verification or a modified message to observe verification failure.</p><p>Repeat the procedure by selecting DSA Digital Signature. DSA parameter generation can take longer than RSA key generation. The program then generates a DSA key pair, signs the message, verifies it and performs the tampering test.</p></section><section id="t4"><h2>9. Observations</h2><ul><li>The private key is used for signing, while the corresponding public key is used for verification.</li><li>Verification succeeds when the original message and its valid signature are supplied.</li><li>Verification fails when the message is changed after signing.</li><li>RSA and DSA both support digital signatures, but their underlying mathematical constructions differ.</li><li>A digital signature provides integrity and authentication support; it does not provide message confidentiality.</li></ul><h2>10. Result</h2><p>RSA and DSA digital signature operations were studied and represented through a C program using OpenSSL. The program includes key-pair generation, signing, verification and a message-tampering verification test.</p><h2>11. Conclusion</h2><p>Digital signatures allow a receiver to verify that a message was signed by the holder of the corresponding private key and that the signed content has not been altered. RSA and DSA both support digital signatures, with signing performed using a private key and verification using a public key. The experiment demonstrates these operations and the effect of message modification.</p></section></main>
+<div id="zoom"><img alt=""></div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show('t0');
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.matches('.copy')){const x=t.nextElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>t.textContent='Copied',()=>{getSelection().selectAllChildren(t.nextElementSibling);t.textContent='Press Ctrl+C'})}
+ if(t.matches('figure img')){$('#zoom img').src=t.src;$('#zoom').style.display='block'}
+ if(t.closest('#zoom'))$('#zoom').style.display='none';
+ const p=t.closest('.pick');if(p){const lab=p.closest('.lab');$$('.pick',lab).forEach(b=>b.classList.toggle('on',b===p));$$('.ev',lab).forEach(v=>v.hidden=v.dataset.k!==p.dataset.k)}});
+const v=i=>document.getElementById(i).value,out=(i,t)=>document.getElementById(i).textContent=t,on=(i,f)=>document.getElementById(i).onclick=f,enc=s=>new TextEncoder().encode(s),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');on('s',async()=>{try{out('o1','Generating RSA key pair...');const k=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['sign','verify']),a='RSASSA-PKCS1-v1_5',sig=await crypto.subtle.sign(a,k.privateKey,enc(v('m'))),ok=m=>crypto.subtle.verify(a,k.publicKey,sig,enc(m));
+out('o1',`Signature generated successfully.\nSignature size: ${sig.byteLength} bytes\nVerification of original message: ${await ok(v('m'))?'SUCCESS':'FAILED'}\nVerification of entered message: ${await ok(v('r'))?'SUCCESS':'FAILED (message/signature mismatch)'}\n\nSignature (first 32 bytes): ${hex(sig).slice(0,64)}...`)}catch(e){out('o1','This needs a secure (https) page. '+e.message)}});</script></body></html>
